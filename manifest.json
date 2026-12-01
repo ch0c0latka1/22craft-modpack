@@ -3,8 +3,8 @@
   "modpackName": "22Craft Modpack",
   "modpackVersion": "0.1.0",
   "minecraftVersion": "1.21.1",
-  "neoforgeVersion": "21.1.119",
-  "generatedAt": "2026-12-01T19:15:22.409Z",
+  "neoforgeVersion": "21.1.219",
+  "generatedAt": "2026-12-01T20:03:14.866Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
