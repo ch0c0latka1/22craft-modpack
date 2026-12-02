@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="emerald"] {
+  color-scheme: dark;
+  --theme-accent: #1bd96a;
+  --theme-accent-hover: #19c45f;
+  --theme-accent-text: #1bd96a;
+  --theme-accent-soft: #6ee7b7;
+  --theme-accent-contrast: #09090b;
+  --theme-accent-glow: rgba(27, 217, 106, 0.24);
+  --theme-accent-tint: rgba(27, 217, 106, 0.08);
+}
+
+:root[data-theme="synthwave"] {
+  --theme-accent: #d946ef;
+  --theme-accent-hover: #c026d3;
+  --theme-accent-text: #e879f9;
+  --theme-accent-soft: #f0abfc;
+  --theme-accent-contrast: #ffffff;
+  --theme-accent-glow: rgba(217, 70, 239, 0.3);
+  --theme-accent-tint: rgba(217, 70, 239, 0.09);
+}
+
+:root[data-theme="cyberpunk"] {
+  --theme-accent: #38bdf8;
+  --theme-accent-hover: #0ea5e9;
+  --theme-accent-text: #38bdf8;
+  --theme-accent-soft: #7dd3fc;
+  --theme-accent-contrast: #09090b;
+  --theme-accent-glow: rgba(56, 189, 248, 0.28);
+  --theme-accent-tint: rgba(56, 189, 248, 0.08);
+}
+
+:root[data-theme="sunset"] {
+  --theme-accent: #f59e0b;
+  --theme-accent-hover: #d97706;
+  --theme-accent-text: #fbbf24;
+  --theme-accent-soft: #fcd34d;
+  --theme-accent-contrast: #09090b;
+  --theme-accent-glow: rgba(245, 158, 11, 0.26);
+  --theme-accent-tint: rgba(245, 158, 11, 0.08);
+}
+
+:root[data-theme="ruby"] {
+  --theme-accent: #e11d48;
+  --theme-accent-hover: #be123c;
+  --theme-accent-text: #fb7185;
+  --theme-accent-soft: #fda4af;
+  --theme-accent-contrast: #ffffff;
+  --theme-accent-glow: rgba(225, 29, 72, 0.3);
+  --theme-accent-tint: rgba(225, 29, 72, 0.09);
+}
+
+@theme inline {
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-text: var(--theme-accent-text);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-accent-contrast: var(--theme-accent-contrast);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #16181c;
+    color: #f4f4f5;
+  }
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.accent-glow {
+  box-shadow: 0 10px 25px -5px var(--theme-accent-glow);
+}
+
+.accent-card-highlight {
+  background-image: radial-gradient(
+    circle at 92% 0%,
+    var(--theme-accent-tint),
+    transparent 55%
+  );
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16181c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d3139;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d434e;
+}

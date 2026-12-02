@@ -1,0 +1,56 @@
+appId: com.craft22.launcher
+productName: 22Craft Launcher
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - "!**/.vscode/*"
+  - "!src/*"
+  - "!tools/*"
+  - "!manifest.schema.json"
+  - "!electron.vite.config.*"
+  - "!tsconfig*.json"
+  - "!*.tsbuildinfo"
+  - "out/**"
+extraResources:
+  - from: resources/icon.ico
+    to: icon.ico
+  - from: resources/icon.png
+    to: icon.png
+asarUnpack:
+  - resources/**
+publish:
+  provider: github
+  owner: ch0c0latka1
+  repo: 22craft-modpack
+win:
+  icon: resources/icon.ico
+  executableName: 22Craft Launcher
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: "22Craft-Launcher-${version}-setup-${arch}.${ext}"
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  shortcutName: ${productName}
+portable:
+  artifactName: "22Craft-Launcher-${version}-portable-${arch}.${ext}"
+linux:
+  icon: resources/icon.png
+  executableName: 22craft-launcher
+  category: Game
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  artifactName: "22Craft-Launcher-${version}-${arch}.${ext}"
+npmRebuild: false

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/22craft-launcher-manifest.schema.json",
+  "title": "22Craft Launcher Modpack Manifest",
+  "description": "Manifest schema for 22Craft Launcher (Minecraft 1.21.1 + NeoForge) GitHub synchronization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "modpackName",
+    "modpackVersion",
+    "minecraftVersion",
+    "neoforgeVersion",
+    "managedDirectories",
+    "cleanupDirectories",
+    "files"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Format version of this manifest"
+    },
+    "modpackName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name of the modpack"
+    },
+    "modpackVersion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "SemVer or tag of the modpack release (e.g. 1.2.0)"
+    },
+    "minecraftVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$",
+      "description": "Target Minecraft version (e.g. 1.21.1)"
+    },
+    "neoforgeVersion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact NeoForge version without minecraft prefix (e.g. 21.1.172)"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when the manifest was generated"
+    },
+    "changelogUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional raw URL to changelog.md"
+    },
+    "managedDirectories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "mods",
+          "config",
+          "resourcepacks",
+          "shaderpacks",
+          "kubejs"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Directories synchronized from this manifest"
+    },
+    "cleanupDirectories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "mods"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Directories where unlisted files are removed to prevent mod conflicts"
+    },
+    "files": {
+      "type": "array",
+      "description": "List of modpack files to verify and sync",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "url",
+          "sha256",
+          "size"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(mods|config|resourcepacks|shaderpacks|kubejs)/[^\\0]+$",
+            "description": "POSIX relative path inside the Minecraft instance folder"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Direct raw download URL (e.g. raw.githubusercontent.com)"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Lowercase SHA-256 hex digest"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Exact file size in bytes"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "name": "22craft-launcher",
+  "version": "0.1.0-beta",
+  "description": "22Craft Launcher — cross-platform Minecraft 1.21.1 + NeoForge launcher with GitHub modpack sync",
+  "author": "ch0c0latka1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ch0c0latka1/22craft-modpack.git"
+  },
+  "main": "./out/main/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "build:win": "npm run build && electron-builder --win",
+    "build:linux": "npm run build && electron-builder --linux",
+    "manifest": "node tools/generate-manifest.mjs"
+  },
+  "dependencies": {
+    "@xmcl/core": "2.15.1",
+    "@xmcl/installer": "6.1.2",
+    "adm-zip": "^0.6.1",
+    "electron-store": "^12.0.0",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^1.85.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "tar": "^7.5.24"
+  },
+  "devDependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.1",
+    "electron-vite": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.3",
+    "vite": "^8.4.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "build": {
+    "appId": "com.craft22.launcher",
+    "productName": "22Craft Launcher",
+    "directories": {
+      "buildResources": "resources",
+      "output": "dist"
+    },
+    "files": [
+      "!**/.vscode/*",
+      "!src/*",
+      "!tools/*",
+      "!manifest.schema.json",
+      "!electron.vite.config.*",
+      "!tsconfig*.json",
+      "!*.tsbuildinfo",
+      "out/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "resources/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "asarUnpack": [
+      "resources/**"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "ch0c0latka1",
+      "repo": "22craft-modpack"
+    },
+    "win": {
+      "icon": "resources/icon.ico",
+      "executableName": "22Craft Launcher",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "22Craft-Launcher-${version}-setup-${arch}.${ext}",
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerHeaderIcon": "resources/icon.ico",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "shortcutName": "${productName}"
+    },
+    "portable": {
+      "artifactName": "22Craft-Launcher-${version}-portable-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "resources/icon.png",
+      "executableName": "22craft-launcher",
+      "category": "Game",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "22Craft-Launcher-${version}-${arch}.${ext}"
+    },
+    "npmRebuild": false
+  }
+}
