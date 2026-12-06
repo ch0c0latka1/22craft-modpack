@@ -42,7 +42,7 @@
     "neoforgeVersion": {
       "type": "string",
       "minLength": 1,
-      "description": "Exact NeoForge version without minecraft prefix (e.g. 21.1.172)"
+      "description": "Exact NeoForge version without minecraft prefix (e.g. 21.1.268)"
     },
     "generatedAt": {
       "type": "string",

@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdir, rename, rm, stat } from 'node:fs/promises';
+import { mkdir, readFile, rename, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import AdmZip from 'adm-zip';
 import { APP_USER_AGENT } from '@shared/constants';
 import { logLauncher } from './logger';
 
@@ -403,6 +404,25 @@ export async function fileExists(targetPath: string): Promise<boolean> {
   try {
     await stat(targetPath);
     return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function isValidNonEmptyZip(filePath: string): Promise<boolean> {
+  try {
+    const fileStat = await stat(filePath);
+    if (!fileStat.isFile() || fileStat.size < 22) {
+      return false;
+    }
+
+    const buffer = await readFile(filePath);
+    if (buffer.length < 22 || buffer[0] !== 0x50 || buffer[1] !== 0x4b) {
+      return false;
+    }
+
+    const zip = new AdmZip(buffer, { readEntries: true });
+    return zip.getEntries().length > 0;
   } catch {
     return false;
   }

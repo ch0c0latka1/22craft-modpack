@@ -1,4 +1,7 @@
 import type {
+  AccountsState,
+  AuthLoginResult,
+  ElyByLoginRequest,
   GameLaunchResult,
   GameStateEvent,
   InstallClientRequest,
@@ -21,8 +24,16 @@ export const IPC_CHANNELS = {
   SYSTEM_INFO: 'launcher:system:info',
   SYSTEM_OPEN_DIR: 'launcher:system:open-dir',
   SYSTEM_PICK_DIR: 'launcher:system:pick-dir',
+  SYSTEM_OPEN_EXTERNAL: 'launcher:system:open-external',
   WINDOW_MINIMIZE: 'launcher:window:minimize',
   WINDOW_CLOSE: 'launcher:window:close',
+  ACCOUNTS_GET_STATE: 'launcher:accounts:get-state',
+  ACCOUNTS_LOGIN_MICROSOFT: 'launcher:accounts:login-microsoft',
+  ACCOUNTS_GET_MICROSOFT_AUTH_URL: 'launcher:accounts:get-microsoft-auth-url',
+  ACCOUNTS_COMPLETE_MICROSOFT_REDIRECT: 'launcher:accounts:complete-microsoft-redirect',
+  ACCOUNTS_LOGIN_ELYBY: 'launcher:accounts:login-elyby',
+  ACCOUNTS_SET_ACTIVE: 'launcher:accounts:set-active',
+  ACCOUNTS_REMOVE: 'launcher:accounts:remove',
   JAVA_CHECK: 'launcher:java:check',
   JAVA_ENSURE: 'launcher:java:ensure',
   INSTALLER_ENSURE_CLIENT: 'launcher:installer:ensure-client',
@@ -40,7 +51,8 @@ export const IPC_CHANNELS = {
   EVENT_PROGRESS: 'launcher:event:progress',
   EVENT_LOG: 'launcher:event:log',
   EVENT_GAME_STATE: 'launcher:event:game-state',
-  EVENT_UPDATER_STATE: 'launcher:event:updater-state'
+  EVENT_UPDATER_STATE: 'launcher:event:updater-state',
+  EVENT_ACCOUNTS_STATE: 'launcher:event:accounts-state'
 } as const;
 
 export interface LauncherApi {
@@ -53,10 +65,20 @@ export interface LauncherApi {
     getInfo: () => Promise<SystemInfo>;
     openDir: (targetPath: string) => Promise<{ ok: boolean; error?: string }>;
     pickDir: (defaultPath?: string) => Promise<string | null>;
+    openExternal: (url: string) => Promise<{ ok: boolean; error?: string }>;
   };
   window: {
     minimize: () => Promise<void>;
     close: () => Promise<void>;
+  };
+  accounts: {
+    getState: () => Promise<AccountsState>;
+    loginMicrosoft: () => Promise<AuthLoginResult>;
+    getMicrosoftAuthUrl: () => Promise<string>;
+    completeMicrosoftRedirect: (redirectUrlOrCode: string) => Promise<AuthLoginResult>;
+    loginElyBy: (req: ElyByLoginRequest) => Promise<AuthLoginResult>;
+    setActive: (accountId: string) => Promise<AccountsState>;
+    remove: (accountId: string) => Promise<AccountsState>;
   };
   java: {
     check: () => Promise<JavaInfo>;
@@ -89,5 +111,6 @@ export interface LauncherApi {
     onLog: (listener: (entry: LogEntry) => void) => () => void;
     onGameState: (listener: (state: GameStateEvent) => void) => () => void;
     onUpdaterState: (listener: (state: LauncherUpdateState) => void) => () => void;
+    onAccountsState: (listener: (state: AccountsState) => void) => () => void;
   };
 }

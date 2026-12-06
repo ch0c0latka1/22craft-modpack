@@ -1,22 +1,39 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import { type ComponentPropsWithoutRef, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
+  ChevronDown,
   Download,
+  KeyRound,
   Loader2,
+  LogIn,
   Play,
+  Plus,
   RefreshCw,
+  ShieldCheck,
   Square,
+  Trash2,
   User,
   WifiOff
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { NICKNAME_REGEX, TARGET_MINECRAFT_VERSION } from '@shared/constants';
-import type { ModpackStateSummary, ProgressEvent } from '@shared/types';
+import {
+  resolveEffectiveNeoForgeVersion,
+  TARGET_MINECRAFT_VERSION
+} from '@shared/constants';
+import type {
+  AccountsState,
+  ModpackStateSummary,
+  ProgressEvent,
+  PublicAccountProfile
+} from '@shared/types';
 
 interface HomeViewProps {
-  nickname: string;
-  onNicknameChange: (value: string) => void;
+  accountsState: AccountsState;
+  onOpenAuthModal: () => void;
+  onSelectAccount: (accountId: string) => void;
+  onRemoveAccount: (accountId: string) => void;
   modpackState: ModpackStateSummary | null;
   isCheckingState: boolean;
   onRefreshState: () => void;
@@ -80,8 +97,10 @@ const markdownComponents = {
 };
 
 export function HomeView({
-  nickname,
-  onNicknameChange,
+  accountsState,
+  onOpenAuthModal,
+  onSelectAccount,
+  onRemoveAccount,
   modpackState,
   isCheckingState,
   onRefreshState,
@@ -93,9 +112,36 @@ export function HomeView({
   onKillGame,
   onOpenConsole
 }: HomeViewProps) {
-  const trimmedNickname = nickname.trim();
-  const isNicknameValid = NICKNAME_REGEX.test(trimmedNickname);
-  const showNicknameError = trimmedNickname.length > 0 && !isNicknameValid;
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const activeAccount: PublicAccountProfile | null =
+    accountsState.accounts.find((acc) => acc.id === accountsState.activeAccountId) ??
+    accountsState.accounts[0] ??
+    null;
+
+  useEffect(() => {
+    if (!isAccountMenuOpen) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsAccountMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [isAccountMenuOpen]);
+
+  useEffect(() => {
+    if (isBusy || isGameRunning) {
+      setIsAccountMenuOpen(false);
+    }
+  }, [isBusy, isGameRunning]);
+
+  const hasActiveAccount = activeAccount !== null;
+  const locked = isBusy || isGameRunning;
 
   const status = modpackState?.status ?? 'offline';
   const manifest = modpackState?.remoteManifest ?? null;
@@ -165,7 +211,7 @@ export function HomeView({
       return {
         text: 'Установить',
         icon: Download,
-        disabled: !isNicknameValid || isCheckingState,
+        disabled: !hasActiveAccount || isCheckingState,
         className:
           'bg-accent hover:bg-accent-hover text-accent-contrast font-semibold accent-glow'
       };
@@ -174,7 +220,7 @@ export function HomeView({
       return {
         text: 'Обновить',
         icon: Download,
-        disabled: !isNicknameValid || isCheckingState,
+        disabled: !hasActiveAccount || isCheckingState,
         className:
           'bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold shadow-lg shadow-amber-500/15'
       };
@@ -191,7 +237,7 @@ export function HomeView({
     return {
       text: 'Играть',
       icon: Play,
-      disabled: !isNicknameValid || isCheckingState,
+      disabled: !hasActiveAccount || isCheckingState,
       className:
         'bg-accent hover:bg-accent-hover text-accent-contrast font-semibold accent-glow'
     };
@@ -233,15 +279,13 @@ export function HomeView({
                   {manifest?.minecraftVersion ?? TARGET_MINECRAFT_VERSION}
                 </strong>
               </span>
-              {manifest?.neoforgeVersion && (
-                <>
-                  <span className="text-zinc-600">•</span>
-                  <span>
-                    NeoForge{' '}
-                    <strong className="text-zinc-200 font-medium">{manifest.neoforgeVersion}</strong>
-                  </span>
-                </>
-              )}
+              <span className="text-zinc-600">•</span>
+              <span>
+                NeoForge{' '}
+                <strong className="text-zinc-200 font-medium">
+                  {resolveEffectiveNeoForgeVersion(manifest?.neoforgeVersion)}
+                </strong>
+              </span>
               {modpackState && (modpackState.missingOrOutdatedCount > 0 || modpackState.extraModsCount > 0) && (
                 <>
                   <span className="text-zinc-600">•</span>
@@ -268,41 +312,177 @@ export function HomeView({
           </button>
         </div>
 
-        {/* Player Nickname & Smart Primary Button */}
+        {/* Active Account Selector & Smart Primary Button */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3">
-          <div className="flex-1 space-y-1.5">
-            <label
-              htmlFor="nickname-input"
-              className="block text-xs font-medium text-zinc-400"
-            >
-              Никнейм игрока (Offline UUID v3)
-            </label>
-            <div className="relative">
-              <User className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                id="nickname-input"
-                type="text"
-                maxLength={16}
-                value={nickname}
-                disabled={isBusy || isGameRunning}
-                onChange={(e) => onNicknameChange(e.target.value)}
-                placeholder="Например: Steve_22"
-                className={`w-full h-11 pl-9 pr-3 rounded-xl bg-[#14161b] text-sm text-zinc-100 placeholder:text-zinc-500 border transition-colors focus:outline-none disabled:opacity-60 ${
-                  showNicknameError
-                    ? 'border-rose-500/70 focus:border-rose-400'
-                    : 'border-white/[0.08] focus:border-accent/70'
-                }`}
-              />
+          <div className="flex-1 space-y-1.5 min-w-0" ref={accountMenuRef}>
+            <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
+              <span>Игровой аккаунт</span>
+              {accountsState.accounts.length > 0 && (
+                <button
+                  type="button"
+                  disabled={locked}
+                  onClick={onOpenAuthModal}
+                  className="inline-flex items-center gap-1 text-[11px] text-accent-text hover:underline cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <Plus className="w-3 h-3" />
+                  <span>Добавить аккаунт</span>
+                </button>
+              )}
             </div>
-            {showNicknameError ? (
-              <p className="text-[11px] text-rose-400">
-                Допустимо 3–16 символов: латиница (A–Z), цифры и «_».
-              </p>
-            ) : !isNicknameValid ? (
-              <p className="text-[11px] text-zinc-500">
-                Введите никнейм (3–16 символов: латиница, цифры, _), чтобы начать игру.
-              </p>
-            ) : null}
+
+            {activeAccount ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  disabled={locked}
+                  onClick={() => setIsAccountMenuOpen((open) => !open)}
+                  className="w-full h-11 px-3 rounded-xl bg-[#14161b] hover:bg-[#171a20] border border-white/[0.09] hover:border-white/[0.16] transition-colors flex items-center justify-between gap-2.5 text-left cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${
+                        activeAccount.provider === 'microsoft'
+                          ? 'bg-accent/15 border-accent/35 text-accent-text'
+                          : 'bg-sky-500/15 border-sky-500/35 text-sky-300'
+                      }`}
+                    >
+                      {activeAccount.provider === 'microsoft' ? (
+                        <ShieldCheck className="w-4 h-4" />
+                      ) : (
+                        <KeyRound className="w-4 h-4" />
+                      )}
+                    </div>
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-sm font-semibold text-zinc-100 truncate">
+                          {activeAccount.username}
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-md border shrink-0 ${
+                            activeAccount.provider === 'microsoft'
+                              ? 'bg-accent/15 text-accent-text border-accent/30'
+                              : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+                          }`}
+                        >
+                          {activeAccount.provider === 'microsoft' ? 'Microsoft' : 'Ely.by'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 text-zinc-400 shrink-0">
+                    {accountsState.accounts.length > 1 && (
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-white/[0.05] text-zinc-400">
+                        {accountsState.accounts.length}
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        isAccountMenuOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </div>
+                </button>
+
+                {isAccountMenuOpen && (
+                  <div className="absolute left-0 right-0 top-12 z-30 rounded-xl bg-[#181b21] border border-white/[0.12] shadow-2xl p-1.5 space-y-1">
+                    <div className="max-h-52 overflow-y-auto space-y-1">
+                      {accountsState.accounts.map((acc) => {
+                        const isCurrent = acc.id === activeAccount.id;
+                        return (
+                          <div
+                            key={acc.id}
+                            className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg transition-colors ${
+                              isCurrent
+                                ? 'bg-accent/12 border border-accent/30'
+                                : 'hover:bg-white/[0.05] border border-transparent'
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onSelectAccount(acc.id);
+                                setIsAccountMenuOpen(false);
+                              }}
+                              className="flex-1 min-w-0 flex items-center gap-2.5 text-left cursor-pointer"
+                            >
+                              {acc.provider === 'microsoft' ? (
+                                <ShieldCheck className="w-4 h-4 text-accent-text shrink-0" />
+                              ) : (
+                                <KeyRound className="w-4 h-4 text-sky-300 shrink-0" />
+                              )}
+                              <div className="min-w-0 flex-1">
+                                <div className="text-xs font-semibold text-zinc-100 truncate">
+                                  {acc.username}
+                                </div>
+                                <div className="text-[10px] text-zinc-400">
+                                  {acc.provider === 'microsoft' ? 'Mojang / Microsoft' : 'Ely.by'}
+                                </div>
+                              </div>
+                              {isCurrent && (
+                                <Check className="w-3.5 h-3.5 text-accent-text shrink-0" />
+                              )}
+                            </button>
+
+                            <button
+                              type="button"
+                              title="Удалить аккаунт из лаунчера"
+                              onClick={() => {
+                                onRemoveAccount(acc.id);
+                                if (accountsState.accounts.length <= 1) {
+                                  setIsAccountMenuOpen(false);
+                                }
+                              }}
+                              className="p-1.5 rounded-md text-zinc-400 hover:text-rose-300 hover:bg-rose-500/15 transition-colors cursor-pointer shrink-0"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="pt-1 border-t border-white/[0.07]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsAccountMenuOpen(false);
+                          onOpenAuthModal();
+                        }}
+                        className="w-full px-2.5 py-2 rounded-lg text-xs font-medium text-accent-text hover:bg-accent/10 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Войти в другой аккаунт</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  disabled={locked}
+                  onClick={onOpenAuthModal}
+                  className="w-full h-11 px-3.5 rounded-xl bg-[#14161b] hover:bg-[#191d24] border border-accent/40 hover:border-accent/70 transition-colors flex items-center justify-between gap-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <User className="w-4 h-4 text-accent-text shrink-0" />
+                    <span className="text-sm text-zinc-200 font-medium truncate">
+                      Войти через Microsoft или Ely.by
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-text shrink-0">
+                    <LogIn className="w-3.5 h-3.5" />
+                    Войти
+                  </span>
+                </button>
+                <p className="text-[11px] text-zinc-400">
+                  Для запуска игры войдите в аккаунт Mojang / Microsoft (приоритетный) или Ely.by.
+                </p>
+              </div>
+            )}
           </div>
 
           <div className="sm:pt-[22px] flex items-center gap-2 shrink-0">

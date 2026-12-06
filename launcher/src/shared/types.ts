@@ -1,12 +1,61 @@
 export type LauncherThemeId = 'emerald' | 'synthwave' | 'cyberpunk' | 'sunset' | 'ruby';
 
+export type AccountProvider = 'microsoft' | 'elyby';
+
+export interface AccountProfile {
+  provider: AccountProvider;
+  username: string;
+  uuid: string;
+  accessToken: string;
+  refreshToken: string;
+  expiresAt: number;
+}
+
+export interface PublicAccountProfile {
+  id: string;
+  provider: AccountProvider;
+  username: string;
+  uuid: string;
+  expiresAt: number;
+}
+
+export interface AccountsState {
+  accounts: PublicAccountProfile[];
+  activeAccountId: string | null;
+}
+
+export interface ElyByLoginRequest {
+  login: string;
+  password: string;
+  totpCode?: string;
+}
+
+export type AuthErrorCode =
+  | 'INVALID_CREDENTIALS'
+  | 'TWO_FACTOR_REQUIRED'
+  | 'CANCELLED'
+  | 'NO_MINECRAFT_LICENSE'
+  | 'XBOX_ERROR'
+  | 'NETWORK_ERROR'
+  | 'SESSION_EXPIRED'
+  | 'UNKNOWN';
+
+export interface AuthLoginResult {
+  ok: boolean;
+  account?: PublicAccountProfile;
+  state?: AccountsState;
+  errorCode?: AuthErrorCode;
+  errorMessage?: string;
+}
+
 export interface LauncherSettings {
-  nickname: string;
   ramMb: number;
   gameDir: string;
   jvmArgs: string;
   manifestUrl: string;
   hideOnLaunch: boolean;
+  autoConnectEnabled: boolean;
+  autoConnectServer: string;
   theme: LauncherThemeId;
 }
 
@@ -41,6 +90,7 @@ export interface ModpackManifest {
 
 export type LauncherPhase =
   | 'idle'
+  | 'preparing_auth'
   | 'checking_java'
   | 'downloading_java'
   | 'checking_minecraft'
@@ -119,6 +169,7 @@ export interface ModpackSyncResult {
 
 export interface GameLaunchResult {
   pid: number;
+  provider: AccountProvider;
   uuid: string;
   nickname: string;
   neoforgeVersionId: string;

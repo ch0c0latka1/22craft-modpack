@@ -9,7 +9,11 @@ import {
   installVersionTask,
   resolveLibraryDownloadUrls
 } from '@xmcl/installer';
-import { TARGET_MINECRAFT_VERSION } from '@shared/constants';
+import {
+  normalizeNeoForgeVersion,
+  TARGET_MINECRAFT_VERSION
+} from '@shared/constants';
+export { normalizeNeoForgeVersion };
 import type { InstallClientResult, LauncherPhase, ProgressEvent } from '@shared/types';
 import {
   computeFileSha1,
@@ -19,6 +23,7 @@ import {
   DownloadFailedError,
   extractErrorUrl,
   fileExists,
+  isValidNonEmptyZip,
   runWithConcurrency,
   withRetry
 } from '../utils/download';
@@ -45,12 +50,6 @@ interface DependencyDownloadItem {
   destination: string;
   expectedSha1?: string;
   expectedSize: number;
-}
-
-export function normalizeNeoForgeVersion(rawVersion: string): string {
-  const trimmed = rawVersion.trim();
-  const prefix = `${TARGET_MINECRAFT_VERSION}-`;
-  return trimmed.startsWith(prefix) ? trimmed.slice(prefix.length) : trimmed;
 }
 
 export function getNeoForgeVersionId(neoforgeVersion: string): string {
@@ -471,6 +470,117 @@ async function ensureVanilla1211(
   });
 }
 
+interface NeoForgeArtifactsCheckResult {
+  valid: boolean;
+  issues: string[];
+  corruptedPaths: string[];
+}
+
+function findGameArgValue(gameArgs: unknown[], flag: string): string | null {
+  for (let i = 0; i < gameArgs.length - 1; i += 1) {
+    const nextArg = gameArgs[i + 1];
+    if (gameArgs[i] === flag && typeof nextArg === 'string') {
+      const value = nextArg.trim();
+      if (value.length > 0) {
+        return value;
+      }
+    }
+  }
+  return null;
+}
+
+async function readNeoFormArtifactConfig(
+  versionJsonPath: string
+): Promise<{ mcVersion: string; neoFormVersion: string } | null> {
+  try {
+    const raw = await readFile(versionJsonPath, 'utf8');
+    const parsed = JSON.parse(raw) as {
+      inheritsFrom?: unknown;
+      arguments?: { game?: unknown };
+    };
+    const gameArgs = Array.isArray(parsed.arguments?.game) ? parsed.arguments.game : [];
+    const neoFormVersion = findGameArgValue(gameArgs, '--fml.neoFormVersion');
+    if (!neoFormVersion) {
+      return null;
+    }
+
+    const mcVersion =
+      findGameArgValue(gameArgs, '--fml.mcVersion') ??
+      (typeof parsed.inheritsFrom === 'string' && parsed.inheritsFrom.trim().length > 0
+        ? parsed.inheritsFrom.trim()
+        : TARGET_MINECRAFT_VERSION);
+
+    return { mcVersion, neoFormVersion };
+  } catch {
+    return null;
+  }
+}
+
+async function validateNeoForgeArtifacts(
+  mcFolder: MinecraftFolder,
+  neoforgeVersionId: string,
+  neoforgeVersion: string
+): Promise<NeoForgeArtifactsCheckResult> {
+  const versionJsonPath = mcFolder.getVersionJson(neoforgeVersionId);
+  const neoFormConfig = (await fileExists(versionJsonPath))
+    ? await readNeoFormArtifactConfig(versionJsonPath)
+    : null;
+
+  const baseNeoForgeRelativePaths = [
+    `net/neoforged/neoforge/${neoforgeVersion}/neoforge-${neoforgeVersion}-client.jar`,
+    `net/neoforged/neoforge/${neoforgeVersion}/neoforge-${neoforgeVersion}-universal.jar`
+  ];
+
+  if (!neoFormConfig) {
+    const corruptedPaths: string[] = [];
+    for (const relPath of baseNeoForgeRelativePaths) {
+      const fullPath = mcFolder.getLibraryByPath(relPath);
+      if ((await fileExists(fullPath)) && !(await isValidNonEmptyZip(fullPath))) {
+        corruptedPaths.push(fullPath);
+      }
+    }
+    return {
+      valid: false,
+      issues: [`профиль ${neoforgeVersionId}.json или --fml.neoFormVersion`],
+      corruptedPaths
+    };
+  }
+
+  const neoFormCoord = neoFormConfig.neoFormVersion.startsWith(`${neoFormConfig.mcVersion}-`)
+    ? neoFormConfig.neoFormVersion
+    : `${neoFormConfig.mcVersion}-${neoFormConfig.neoFormVersion}`;
+
+  const requiredArtifacts = [
+    `net/minecraft/client/${neoFormCoord}/client-${neoFormCoord}-srg.jar`,
+    `net/minecraft/client/${neoFormCoord}/client-${neoFormCoord}-extra.jar`,
+    ...baseNeoForgeRelativePaths
+  ];
+
+  const issues: string[] = [];
+  const corruptedPaths: string[] = [];
+
+  await Promise.all(
+    requiredArtifacts.map(async (relPath) => {
+      const fullPath = mcFolder.getLibraryByPath(relPath);
+      const fileName = path.basename(relPath);
+      if (!(await fileExists(fullPath))) {
+        issues.push(`${fileName} (отсутствует)`);
+        return;
+      }
+      if (!(await isValidNonEmptyZip(fullPath))) {
+        issues.push(`${fileName} (повреждён или пустой ZIP)`);
+        corruptedPaths.push(fullPath);
+      }
+    })
+  );
+
+  return {
+    valid: issues.length === 0,
+    issues,
+    corruptedPaths
+  };
+}
+
 async function ensureNeoForgeClient(
   gameDir: string,
   rawNeoForgeVersion: string,
@@ -485,8 +595,14 @@ async function ensureNeoForgeClient(
 
   logLauncher(`Проверка NeoForge ${neoforgeVersion} (${neoforgeVersionId})...`);
 
+  const artifactsCheck = await validateNeoForgeArtifacts(
+    mcFolder,
+    neoforgeVersionId,
+    neoforgeVersion
+  );
+
   let alreadyInstalled = false;
-  if (!forceVerify && (await fileExists(versionJsonPath))) {
+  if (!forceVerify && artifactsCheck.valid && (await fileExists(versionJsonPath))) {
     try {
       const report = await diagnose(neoforgeVersionId, mcFolder);
       if (report.issues.length === 0) {
@@ -499,10 +615,15 @@ async function ensureNeoForgeClient(
     } catch {
       alreadyInstalled = false;
     }
+  } else if (!artifactsCheck.valid) {
+    logLauncher(
+      `Обязательные артефакты NeoForge ${neoforgeVersion} не прошли проверку: ${artifactsCheck.issues.join(', ')}. Требуется установка (--installClient).`,
+      'warn'
+    );
   }
 
   if (alreadyInstalled) {
-    logLauncher(`NeoForge ${neoforgeVersion} уже установлен`);
+    logLauncher(`NeoForge ${neoforgeVersion} уже установлен и проверен`);
     onProgress?.({
       phase: 'installing_neoforge',
       message: `NeoForge ${neoforgeVersion} уже установлен`,
@@ -519,7 +640,25 @@ async function ensureNeoForgeClient(
   await mkdir(tmpDir, { recursive: true });
   await ensureLauncherProfilesJson(gameDir);
 
-  if (forceVerify || !(await fileExists(versionJsonPath))) {
+  const shouldRunInstaller =
+    forceVerify || !artifactsCheck.valid || !(await fileExists(versionJsonPath));
+
+  if (shouldRunInstaller) {
+    for (const corruptedPath of artifactsCheck.corruptedPaths) {
+      try {
+        await rm(corruptedPath, { force: true });
+        logLauncher(
+          `Удалён повреждённый артефакт NeoForge перед переустановкой: ${path.basename(corruptedPath)}`,
+          'warn'
+        );
+      } catch (err) {
+        logLauncher(
+          `Не удалось удалить повреждённый артефакт ${path.basename(corruptedPath)}: ${describeErrorCause(err)}`,
+          'warn'
+        );
+      }
+    }
+
     logLauncher(`Скачивание установщика NeoForge: ${installerUrl}`);
     onProgress?.({
       phase: 'installing_neoforge',
@@ -573,6 +712,17 @@ async function ensureNeoForgeClient(
     if (!(await fileExists(versionJsonPath))) {
       throw new Error(
         `Установщик NeoForge завершился, но не создал профиль ${versionJsonPath}.`
+      );
+    }
+
+    const postInstallCheck = await validateNeoForgeArtifacts(
+      mcFolder,
+      neoforgeVersionId,
+      neoforgeVersion
+    );
+    if (!postInstallCheck.valid) {
+      throw new Error(
+        `Установщик NeoForge ${neoforgeVersion} завершился, но обязательные артефакты не прошли проверку ZIP: ${postInstallCheck.issues.join(', ')}`
       );
     }
   }

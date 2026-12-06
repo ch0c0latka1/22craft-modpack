@@ -1,6 +1,8 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
 import { IPC_CHANNELS, type LauncherApi } from '@shared/ipc';
 import type {
+  AccountsState,
+  ElyByLoginRequest,
   GameStateEvent,
   InstallClientRequest,
   LauncherSettings,
@@ -30,11 +32,24 @@ const launcherApi: LauncherApi = {
     openDir: (targetPath: string) =>
       ipcRenderer.invoke(IPC_CHANNELS.SYSTEM_OPEN_DIR, targetPath),
     pickDir: (defaultPath?: string) =>
-      ipcRenderer.invoke(IPC_CHANNELS.SYSTEM_PICK_DIR, defaultPath)
+      ipcRenderer.invoke(IPC_CHANNELS.SYSTEM_PICK_DIR, defaultPath),
+    openExternal: (url: string) => ipcRenderer.invoke(IPC_CHANNELS.SYSTEM_OPEN_EXTERNAL, url)
   },
   window: {
     minimize: () => ipcRenderer.invoke(IPC_CHANNELS.WINDOW_MINIMIZE),
     close: () => ipcRenderer.invoke(IPC_CHANNELS.WINDOW_CLOSE)
+  },
+  accounts: {
+    getState: () => ipcRenderer.invoke(IPC_CHANNELS.ACCOUNTS_GET_STATE),
+    loginMicrosoft: () => ipcRenderer.invoke(IPC_CHANNELS.ACCOUNTS_LOGIN_MICROSOFT),
+    getMicrosoftAuthUrl: () => ipcRenderer.invoke(IPC_CHANNELS.ACCOUNTS_GET_MICROSOFT_AUTH_URL),
+    completeMicrosoftRedirect: (redirectUrlOrCode: string) =>
+      ipcRenderer.invoke(IPC_CHANNELS.ACCOUNTS_COMPLETE_MICROSOFT_REDIRECT, redirectUrlOrCode),
+    loginElyBy: (req: ElyByLoginRequest) =>
+      ipcRenderer.invoke(IPC_CHANNELS.ACCOUNTS_LOGIN_ELYBY, req),
+    setActive: (accountId: string) =>
+      ipcRenderer.invoke(IPC_CHANNELS.ACCOUNTS_SET_ACTIVE, accountId),
+    remove: (accountId: string) => ipcRenderer.invoke(IPC_CHANNELS.ACCOUNTS_REMOVE, accountId)
   },
   java: {
     check: () => ipcRenderer.invoke(IPC_CHANNELS.JAVA_CHECK),
@@ -71,7 +86,9 @@ const launcherApi: LauncherApi = {
     onGameState: (listener: (state: GameStateEvent) => void) =>
       subscribeEvent(IPC_CHANNELS.EVENT_GAME_STATE, listener),
     onUpdaterState: (listener: (state: LauncherUpdateState) => void) =>
-      subscribeEvent(IPC_CHANNELS.EVENT_UPDATER_STATE, listener)
+      subscribeEvent(IPC_CHANNELS.EVENT_UPDATER_STATE, listener),
+    onAccountsState: (listener: (state: AccountsState) => void) =>
+      subscribeEvent(IPC_CHANNELS.EVENT_ACCOUNTS_STATE, listener)
   }
 };
 

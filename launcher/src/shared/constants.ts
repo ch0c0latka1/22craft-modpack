@@ -1,5 +1,5 @@
 export const APP_NAME = '22Craft Launcher';
-export const APP_USER_AGENT = '22Craft-Launcher/0.1.0-beta';
+export const APP_USER_AGENT = '22Craft-Launcher/1.1.5';
 export const APP_DIR_NAME = '22craft-launcher';
 export const LEGACY_APP_DIR_NAME = 'mc-custom-launcher';
 export const MAX_MAIN_LOG_BUFFER = 500;
@@ -10,9 +10,73 @@ export const LAUNCHER_UPDATE_REPO = {
 } as const;
 
 export const TARGET_MINECRAFT_VERSION = '1.21.1';
+export const TARGET_NEOFORGE_VERSION = '21.1.268';
 export const REQUIRED_JAVA_MAJOR = 21;
 
-export const NICKNAME_REGEX = /^[a-zA-Z0-9_]{3,16}$/;
+export function normalizeNeoForgeVersion(rawVersion: string): string {
+  const trimmed = rawVersion.trim();
+  const prefix = `${TARGET_MINECRAFT_VERSION}-`;
+  return trimmed.startsWith(prefix) ? trimmed.slice(prefix.length) : trimmed;
+}
+
+function parseVersionNumbers(version: string): number[] {
+  return version
+    .split(/[^0-9]+/)
+    .filter((part) => part.length > 0)
+    .map((part) => Number.parseInt(part, 10));
+}
+
+export function compareVersionNumbers(a: string, b: string): number {
+  const partsA = parseVersionNumbers(a);
+  const partsB = parseVersionNumbers(b);
+  const maxLen = Math.max(partsA.length, partsB.length);
+
+  for (let i = 0; i < maxLen; i += 1) {
+    const valA = partsA[i] ?? 0;
+    const valB = partsB[i] ?? 0;
+    if (valA !== valB) {
+      return valA > valB ? 1 : -1;
+    }
+  }
+
+  return 0;
+}
+
+export function resolveEffectiveNeoForgeVersion(manifestNeoForgeVersion?: string | null): string {
+  if (!manifestNeoForgeVersion || manifestNeoForgeVersion.trim().length === 0) {
+    return TARGET_NEOFORGE_VERSION;
+  }
+
+  const normalized = normalizeNeoForgeVersion(manifestNeoForgeVersion);
+  if (!normalized) {
+    return TARGET_NEOFORGE_VERSION;
+  }
+
+  return compareVersionNumbers(normalized, TARGET_NEOFORGE_VERSION) < 0
+    ? TARGET_NEOFORGE_VERSION
+    : normalized;
+}
+
+export const MICROSOFT_CLIENT_ID = '00000000402b5328';
+export const MICROSOFT_REDIRECT_URI = 'https://login.live.com/oauth20_desktop.srf';
+export const MICROSOFT_AUTH_SCOPE = 'service::user.auth.xboxlive.com::MBI_SSL';
+export const MICROSOFT_AUTHORIZE_URL = 'https://login.live.com/oauth20_authorize.srf';
+export const MICROSOFT_TOKEN_URL = 'https://login.live.com/oauth20_token.srf';
+export const XBOX_AUTHENTICATE_URL = 'https://user.auth.xboxlive.com/user/authenticate';
+export const XSTS_AUTHORIZE_URL = 'https://xsts.auth.xboxlive.com/xsts/authorize';
+export const MINECRAFT_XBOX_LOGIN_URL =
+  'https://api.minecraftservices.com/authentication/login_with_xbox';
+export const MINECRAFT_PROFILE_URL = 'https://api.minecraftservices.com/minecraft/profile';
+
+export const ELYBY_AUTHSERVER_URL = 'https://authserver.ely.by';
+export const ELYBY_REGISTER_URL = 'https://account.ely.by/register';
+export const ELYBY_HOME_URL = 'https://ely.by';
+
+export const AUTHLIB_INJECTOR_LATEST_URL =
+  'https://authlib-injector.yushi.moe/artifact/latest.json';
+export const AUTHLIB_INJECTOR_DIRECT_URL =
+  'https://authlib-injector.yushi.moe/artifact/latest/authlib-injector.jar';
+export const AUTHLIB_INJECTOR_SERVER_ARG = 'ely.by';
 
 /**
  * Raw GitHub URLs for modpack manifest and changelog.

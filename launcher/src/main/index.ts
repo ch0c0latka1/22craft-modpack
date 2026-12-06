@@ -1,3 +1,4 @@
+import dns from 'node:dns';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { electronApp, is, optimizer } from '@electron-toolkit/utils';
@@ -7,6 +8,7 @@ import { registerIpcHandlers } from './ipc-handlers';
 import { checkForLauncherUpdates, initAutoUpdater } from './services/auto-updater';
 import { logLauncher } from './utils/logger';
 
+dns.setDefaultResultOrder('ipv4first');
 app.disableHardwareAcceleration();
 
 let mainWindow: BrowserWindow | null = null;

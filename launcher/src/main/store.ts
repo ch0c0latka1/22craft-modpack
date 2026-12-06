@@ -21,6 +21,14 @@ export function isLauncherThemeId(value: unknown): value is LauncherThemeId {
   return typeof value === 'string' && (LAUNCHER_THEME_IDS as readonly string[]).includes(value);
 }
 
+export function normalizeServerAddress(rawAddress: string): string {
+  return rawAddress
+    .trim()
+    .replace(/^minecraft:\/\//i, '')
+    .replace(/\/+$/, '')
+    .trim();
+}
+
 export function getTotalSystemMemoryMb(): number {
   return Math.floor(os.totalmem() / (1024 * 1024));
 }
@@ -61,10 +69,6 @@ function createStore(): Store<LauncherSettings> {
   const defaultGameDir = getDefaultGameDir();
 
   const schema: Schema<LauncherSettings> = {
-    nickname: {
-      type: 'string',
-      default: ''
-    },
     ramMb: {
       type: 'number',
       minimum: MIN_RAM_MB,
@@ -85,6 +89,14 @@ function createStore(): Store<LauncherSettings> {
     hideOnLaunch: {
       type: 'boolean',
       default: false
+    },
+    autoConnectEnabled: {
+      type: 'boolean',
+      default: false
+    },
+    autoConnectServer: {
+      type: 'string',
+      default: ''
     },
     theme: {
       type: 'string',
@@ -109,13 +121,15 @@ function getStore(): Store<LauncherSettings> {
 export function getSettings(): LauncherSettings {
   const store = getStore();
   const rawTheme = store.get('theme');
+  const rawServer = store.get('autoConnectServer');
   return {
-    nickname: store.get('nickname'),
     ramMb: clampRamMb(store.get('ramMb')),
     gameDir: store.get('gameDir') || getDefaultGameDir(),
     jvmArgs: store.get('jvmArgs'),
     manifestUrl: store.get('manifestUrl') || DEFAULT_MANIFEST_URL,
     hideOnLaunch: Boolean(store.get('hideOnLaunch')),
+    autoConnectEnabled: Boolean(store.get('autoConnectEnabled')),
+    autoConnectServer: typeof rawServer === 'string' ? normalizeServerAddress(rawServer) : '',
     theme: isLauncherThemeId(rawTheme) ? rawTheme : DEFAULT_THEME
   };
 }
@@ -123,9 +137,6 @@ export function getSettings(): LauncherSettings {
 export function updateSettings(patch: Partial<LauncherSettings>): LauncherSettings {
   const store = getStore();
 
-  if (typeof patch.nickname === 'string') {
-    store.set('nickname', patch.nickname.trim());
-  }
   if (typeof patch.ramMb === 'number' && Number.isFinite(patch.ramMb)) {
     store.set('ramMb', clampRamMb(patch.ramMb));
   }
@@ -140,6 +151,12 @@ export function updateSettings(patch: Partial<LauncherSettings>): LauncherSettin
   }
   if (typeof patch.hideOnLaunch === 'boolean') {
     store.set('hideOnLaunch', patch.hideOnLaunch);
+  }
+  if (typeof patch.autoConnectEnabled === 'boolean') {
+    store.set('autoConnectEnabled', patch.autoConnectEnabled);
+  }
+  if (typeof patch.autoConnectServer === 'string') {
+    store.set('autoConnectServer', normalizeServerAddress(patch.autoConnectServer));
   }
   if (isLauncherThemeId(patch.theme)) {
     store.set('theme', patch.theme);

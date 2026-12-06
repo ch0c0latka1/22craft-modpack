@@ -27,7 +27,7 @@ Options:
       --name <string>      Modpack display name (default: "22Craft Modpack")
   -v, --version <string>   Modpack version (default: "1.0.0")
       --mc <string>        Minecraft version (default: "1.21.1")
-      --neoforge <string>  Exact NeoForge version, e.g. "21.1.172" (required)
+      --neoforge <string>  Exact NeoForge version (default: "21.1.268")
       --repo <owner/repo>  GitHub repository, e.g. "username/my-modpack" (required unless --base-url is set)
       --branch <string>    GitHub branch name (default: "main")
       --prefix <string>    Subfolder inside GitHub repo where client files live (default: "client")
@@ -105,7 +105,7 @@ async function main() {
       name: { type: 'string', default: '22Craft Modpack' },
       version: { type: 'string', short: 'v', default: '1.0.0' },
       mc: { type: 'string', default: '1.21.1' },
-      neoforge: { type: 'string' },
+      neoforge: { type: 'string', default: '21.1.268' },
       repo: { type: 'string' },
       branch: { type: 'string', default: 'main' },
       prefix: { type: 'string', default: 'client' },
@@ -122,7 +122,7 @@ async function main() {
   }
 
   if (!values.neoforge) {
-    console.error('Error: --neoforge <version> is required (example: --neoforge 21.1.172).');
+    console.error('Error: --neoforge <version> cannot be empty (example: --neoforge 21.1.268).');
     process.exit(1);
   }
 

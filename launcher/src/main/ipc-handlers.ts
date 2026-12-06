@@ -1,14 +1,28 @@
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { BrowserWindow, dialog, ipcMain, shell } from 'electron';
+import { resolveEffectiveNeoForgeVersion } from '@shared/constants';
 import { IPC_CHANNELS } from '@shared/ipc';
 import type {
+  AccountsState,
+  ElyByLoginRequest,
   GameStateEvent,
   InstallClientRequest,
   LauncherSettings,
   ModpackSyncRequest,
   ProgressEvent
 } from '@shared/types';
+import {
+  getAccountsState,
+  removeAccount,
+  setActiveAccount
+} from './services/account-store';
+import {
+  getMicrosoftAuthorizeUrl,
+  loginWithElyBy,
+  loginWithMicrosoft,
+  loginWithMicrosoftRedirectInput
+} from './services/auth-service';
 import {
   checkForLauncherUpdates,
   getUpdaterState,
@@ -55,6 +69,10 @@ export function registerIpcHandlers(controls: WindowControls): void {
 
   const emitGameState = (state: GameStateEvent): void => {
     sendToWindow(IPC_CHANNELS.EVENT_GAME_STATE, state);
+  };
+
+  const emitAccountsState = (state: AccountsState): void => {
+    sendToWindow(IPC_CHANNELS.EVENT_ACCOUNTS_STATE, state);
   };
 
   const handleOperationError = (contextLabel: string, error: unknown): never => {
@@ -148,6 +166,78 @@ export function registerIpcHandlers(controls: WindowControls): void {
     return result.filePaths[0];
   });
 
+  ipcMain.handle(IPC_CHANNELS.SYSTEM_OPEN_EXTERNAL, async (_event, rawUrl: string) => {
+    if (typeof rawUrl !== 'string' || rawUrl.trim().length === 0) {
+      return { ok: false, error: 'Не указана ссылка.' };
+    }
+    try {
+      const parsed = new URL(rawUrl.trim());
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return { ok: false, error: 'Разрешены только HTTP/HTTPS ссылки.' };
+      }
+      await shell.openExternal(parsed.toString());
+      return { ok: true };
+    } catch (error) {
+      return {
+        ok: false,
+        error: error instanceof Error ? error.message : String(error)
+      };
+    }
+  });
+
+  ipcMain.handle(IPC_CHANNELS.ACCOUNTS_GET_STATE, () => {
+    return getAccountsState();
+  });
+
+  ipcMain.handle(IPC_CHANNELS.ACCOUNTS_LOGIN_MICROSOFT, async () => {
+    const result = await loginWithMicrosoft(getMainWindow());
+    if (result.state) {
+      emitAccountsState(result.state);
+    }
+    return result;
+  });
+
+  ipcMain.handle(IPC_CHANNELS.ACCOUNTS_GET_MICROSOFT_AUTH_URL, () => {
+    return getMicrosoftAuthorizeUrl();
+  });
+
+  ipcMain.handle(
+    IPC_CHANNELS.ACCOUNTS_COMPLETE_MICROSOFT_REDIRECT,
+    async (_event, redirectUrlOrCode: string) => {
+      const result = await loginWithMicrosoftRedirectInput(redirectUrlOrCode);
+      if (result.state) {
+        emitAccountsState(result.state);
+      }
+      return result;
+    }
+  );
+
+  ipcMain.handle(IPC_CHANNELS.ACCOUNTS_LOGIN_ELYBY, async (_event, req: ElyByLoginRequest) => {
+    const result = await loginWithElyBy(req);
+    if (result.state) {
+      emitAccountsState(result.state);
+    }
+    return result;
+  });
+
+  ipcMain.handle(IPC_CHANNELS.ACCOUNTS_SET_ACTIVE, (_event, accountId: string) => {
+    if (typeof accountId !== 'string' || accountId.trim().length === 0) {
+      throw new Error('Не указан идентификатор аккаунта.');
+    }
+    const nextState = setActiveAccount(accountId);
+    emitAccountsState(nextState);
+    return nextState;
+  });
+
+  ipcMain.handle(IPC_CHANNELS.ACCOUNTS_REMOVE, (_event, accountId: string) => {
+    if (typeof accountId !== 'string' || accountId.trim().length === 0) {
+      throw new Error('Не указан идентификатор аккаунта.');
+    }
+    const nextState = removeAccount(accountId);
+    emitAccountsState(nextState);
+    return nextState;
+  });
+
   ipcMain.handle(IPC_CHANNELS.WINDOW_MINIMIZE, () => {
     getMainWindow()?.minimize();
   });
@@ -226,7 +316,7 @@ export function registerIpcHandlers(controls: WindowControls): void {
 
         await ensureClientInstalled({
           gameDir: settings.gameDir,
-          neoforgeVersion: manifest.neoforgeVersion,
+          neoforgeVersion: resolveEffectiveNeoForgeVersion(manifest.neoforgeVersion),
           forceVerify: true,
           onProgress: emitProgress
         });
@@ -251,6 +341,7 @@ export function registerIpcHandlers(controls: WindowControls): void {
           settings,
           onProgress: emitProgress,
           onGameState: emitGameState,
+          onAccountsUpdated: emitAccountsState,
           onHideWindow: hideMainWindow,
           onShowWindow: showMainWindow
         })

@@ -1,4 +1,6 @@
 import { Home, Settings, Terminal } from 'lucide-react';
+import { TARGET_MINECRAFT_VERSION, TARGET_NEOFORGE_VERSION } from '@shared/constants';
+import type { PublicAccountProfile } from '@shared/types';
 
 export type NavTab = 'home' | 'settings' | 'console';
 
@@ -7,13 +9,15 @@ interface SidebarProps {
   onSelectTab: (tab: NavTab) => void;
   isGameRunning: boolean;
   errorCount: number;
+  activeAccount: PublicAccountProfile | null;
 }
 
 export function Sidebar({
   activeTab,
   onSelectTab,
   isGameRunning,
-  errorCount
+  errorCount,
+  activeAccount
 }: SidebarProps) {
   const navItems: Array<{
     id: NavTab;
@@ -70,13 +74,35 @@ export function Sidebar({
       </nav>
 
       <div className="px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-[11px] text-zinc-400 space-y-1">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <span>Профиль</span>
-          <span className="text-zinc-200 font-medium">Offline v3</span>
+          <span className="text-zinc-200 font-medium truncate">
+            {activeAccount ? activeAccount.username : 'Не выбран'}
+          </span>
         </div>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
+          <span>Провайдер</span>
+          <span
+            className={`font-medium ${
+              activeAccount
+                ? activeAccount.provider === 'microsoft'
+                  ? 'text-accent-text'
+                  : 'text-sky-300'
+                : 'text-zinc-500'
+            }`}
+          >
+            {activeAccount
+              ? activeAccount.provider === 'microsoft'
+                ? 'Microsoft'
+                : 'Ely.by'
+              : '—'}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-2">
           <span>Ядро</span>
-          <span className="text-zinc-200 font-medium">NeoForge 1.21.1</span>
+          <span className="text-zinc-200 font-medium">
+            {TARGET_MINECRAFT_VERSION} • {TARGET_NEOFORGE_VERSION}
+          </span>
         </div>
       </div>
     </aside>

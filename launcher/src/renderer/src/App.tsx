@@ -7,9 +7,13 @@ import {
   DEFAULT_THEME,
   LAUNCHER_THEME_IDS,
   MAX_MAIN_LOG_BUFFER,
-  TARGET_MINECRAFT_VERSION
+  resolveEffectiveNeoForgeVersion,
+  TARGET_MINECRAFT_VERSION,
+  TARGET_NEOFORGE_VERSION
 } from '@shared/constants';
 import type {
+  AccountsState,
+  AuthLoginResult,
   LauncherSettings,
   LauncherThemeId,
   LauncherUpdateState,
@@ -19,6 +23,7 @@ import type {
   ProgressEvent,
   SystemInfo
 } from '@shared/types';
+import { AuthModal } from './components/AuthModal';
 import { ConsoleView } from './components/ConsoleView';
 import { HomeView } from './components/HomeView';
 import { SettingsView } from './components/SettingsView';
@@ -35,13 +40,19 @@ function isValidThemeId(value: string | null): value is LauncherThemeId {
 }
 
 const BROWSER_FALLBACK_SETTINGS: LauncherSettings = {
-  nickname: '',
   ramMb: DEFAULT_FALLBACK_RAM_MB,
   gameDir: '~/.config/22craft-launcher/instance',
   jvmArgs: DEFAULT_JVM_ARGS,
   manifestUrl: DEFAULT_MANIFEST_URL,
   hideOnLaunch: false,
+  autoConnectEnabled: false,
+  autoConnectServer: '',
   theme: DEFAULT_THEME
+};
+
+const EMPTY_ACCOUNTS_STATE: AccountsState = {
+  accounts: [],
+  activeAccountId: null
 };
 
 const BROWSER_FALLBACK_SYSTEM_INFO: SystemInfo = {
@@ -50,7 +61,7 @@ const BROWSER_FALLBACK_SYSTEM_INFO: SystemInfo = {
   totalMemoryMb: 16384,
   recommendedMaxRamMb: 12288,
   defaultGameDir: '~/.config/22craft-launcher/instance',
-  appVersion: '0.1.0-beta'
+  appVersion: '1.1.5'
 };
 
 function mergeLogsById(existing: LogEntry[], incoming: LogEntry[]): LogEntry[] {
@@ -100,6 +111,8 @@ export function App() {
   const [errorCount, setErrorCount] = useState(0);
   const [updaterState, setUpdaterState] = useState<LauncherUpdateState | null>(null);
   const [isRestartQueued, setIsRestartQueued] = useState(false);
+  const [accountsState, setAccountsState] = useState<AccountsState>(EMPTY_ACCOUNTS_STATE);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const settingsSeqRef = useRef(0);
   const activeTabRef = useRef<NavTab>('home');
 
@@ -163,20 +176,31 @@ export function App() {
       bridge.system.getInfo(),
       bridge.game.getState(),
       bridge.logs.getHistory(),
-      bridge.updater.getState()
+      bridge.updater.getState(),
+      bridge.accounts.getState()
     ])
-      .then(([loadedSettings, loadedInfo, gameState, initialLogs, initialUpdater]) => {
-        setSettings(loadedSettings);
-        setSystemInfo(loadedInfo);
-        setIsGameRunning(gameState.running);
-        setLogs((prev) => mergeLogsById(prev, initialLogs));
-        setUpdaterState(initialUpdater);
-        setErrorCount(
-          activeTabRef.current === 'console'
-            ? 0
-            : initialLogs.filter((entry) => entry.level === 'error').length
-        );
-      })
+      .then(
+        ([
+          loadedSettings,
+          loadedInfo,
+          gameState,
+          initialLogs,
+          initialUpdater,
+          initialAccounts
+        ]) => {
+          setSettings(loadedSettings);
+          setSystemInfo(loadedInfo);
+          setIsGameRunning(gameState.running);
+          setLogs((prev) => mergeLogsById(prev, initialLogs));
+          setUpdaterState(initialUpdater);
+          setAccountsState(initialAccounts);
+          setErrorCount(
+            activeTabRef.current === 'console'
+              ? 0
+              : initialLogs.filter((entry) => entry.level === 'error').length
+          );
+        }
+      )
       .catch((error) => {
         setErrorMessage(error instanceof Error ? error.message : String(error));
       });
@@ -205,11 +229,16 @@ export function App() {
       setUpdaterState(state);
     });
 
+    const unsubAccounts = bridge.events.onAccountsState((nextAccounts) => {
+      setAccountsState(nextAccounts);
+    });
+
     return () => {
       unsubProgress();
       unsubLog();
       unsubGameState();
       unsubUpdater();
+      unsubAccounts();
     };
   }, [refreshModpackState]);
 
@@ -315,9 +344,49 @@ export function App() {
     setUpdaterState(nextState);
   };
 
+  const handleSelectAccount = async (accountId: string) => {
+    const bridge = getLauncherBridge();
+    if (!bridge) return;
+    setErrorMessage(null);
+    try {
+      const nextState = await bridge.accounts.setActive(accountId);
+      setAccountsState(nextState);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : String(error));
+    }
+  };
+
+  const handleRemoveAccount = async (accountId: string) => {
+    const bridge = getLauncherBridge();
+    if (!bridge) return;
+    setErrorMessage(null);
+    try {
+      const nextState = await bridge.accounts.remove(accountId);
+      setAccountsState(nextState);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : String(error));
+    }
+  };
+
+  const handleAuthSuccess = (result: AuthLoginResult) => {
+    if (result.state) {
+      setAccountsState(result.state);
+    }
+    setErrorMessage(null);
+  };
+
+  const activeAccount =
+    accountsState.accounts.find((acc) => acc.id === accountsState.activeAccountId) ??
+    accountsState.accounts[0] ??
+    null;
+
+  const effectiveNeoForgeVersion = resolveEffectiveNeoForgeVersion(
+    modpackState?.remoteManifest?.neoforgeVersion
+  );
+
   const subtitle = modpackState?.remoteManifest
-    ? `MC ${modpackState.remoteManifest.minecraftVersion} • NeoForge ${modpackState.remoteManifest.neoforgeVersion}`
-    : `MC ${TARGET_MINECRAFT_VERSION} • NeoForge`;
+    ? `MC ${modpackState.remoteManifest.minecraftVersion} • NeoForge ${effectiveNeoForgeVersion}`
+    : `MC ${TARGET_MINECRAFT_VERSION} • NeoForge ${TARGET_NEOFORGE_VERSION}`;
 
   const showUpdateBanner =
     updaterState !== null &&
@@ -382,6 +451,7 @@ export function App() {
           onSelectTab={handleSelectTab}
           isGameRunning={isGameRunning}
           errorCount={activeTab === 'console' ? 0 : errorCount}
+          activeAccount={activeAccount}
         />
 
         <main className="flex-1 min-w-0 min-h-0 p-5 overflow-hidden">
@@ -391,8 +461,10 @@ export function App() {
             </div>
           ) : activeTab === 'home' ? (
             <HomeView
-              nickname={settings.nickname}
-              onNicknameChange={(value) => void handleUpdateSettings({ nickname: value })}
+              accountsState={accountsState}
+              onOpenAuthModal={() => setIsAuthModalOpen(true)}
+              onSelectAccount={(accountId) => void handleSelectAccount(accountId)}
+              onRemoveAccount={(accountId) => void handleRemoveAccount(accountId)}
               modpackState={modpackState}
               isCheckingState={isCheckingState}
               onRefreshState={() => void refreshModpackState()}
@@ -428,6 +500,12 @@ export function App() {
           )}
         </main>
       </div>
+
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onSuccess={handleAuthSuccess}
+      />
     </div>
   );
 }

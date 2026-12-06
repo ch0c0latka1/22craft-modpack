@@ -1,10 +1,11 @@
-import { mkdir, readdir, readFile, rm, rmdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   APP_USER_AGENT,
   CLEANUP_DIRECTORIES,
   DEFAULT_CHANGELOG_URL,
-  MANAGED_DIRECTORIES
+  MANAGED_DIRECTORIES,
+  resolveEffectiveNeoForgeVersion
 } from '@shared/constants';
 import type {
   ModpackFileEntry,
@@ -223,59 +224,63 @@ async function writeLocalModpackState(gameDir: string, manifest: ModpackManifest
   const state: LocalModpackState = {
     modpackVersion: manifest.modpackVersion,
     minecraftVersion: manifest.minecraftVersion,
-    neoforgeVersion: manifest.neoforgeVersion,
+    neoforgeVersion: resolveEffectiveNeoForgeVersion(manifest.neoforgeVersion),
     syncedAt: new Date().toISOString()
   };
   await writeFile(statePath, `${JSON.stringify(state, null, 2)}\n`, 'utf8');
 }
 
-async function collectFilesInDir(baseDir: string, currentDir: string): Promise<string[]> {
-  const entries = await readdir(currentDir, { withFileTypes: true });
-  const results: string[] = [];
+function normalizeModFileKey(fileName: string): string {
+  return process.platform === 'win32' ? fileName.toLowerCase() : fileName;
+}
 
-  for (const entry of entries) {
-    const fullPath = path.join(currentDir, entry.name);
-    if (entry.isDirectory()) {
-      const nested = await collectFilesInDir(baseDir, fullPath);
-      results.push(...nested);
-    } else if (entry.isFile()) {
-      results.push(path.relative(baseDir, fullPath).split(path.sep).join('/'));
-    }
+function isTopLevelModJarPath(relPath: string): boolean {
+  if (!relPath.startsWith('mods/')) return false;
+  const insideMods = relPath.slice('mods/'.length);
+  return insideMods.length > 0 && !insideMods.includes('/') && insideMods.toLowerCase().endsWith('.jar');
+}
+
+function collectExpectedModJarKeys(manifest: ModpackManifest): Set<string> {
+  const expected = new Set<string>();
+  for (const entry of manifest.files) {
+    if (!isTopLevelModJarPath(entry.path)) continue;
+    const fileName = entry.path.slice('mods/'.length);
+    expected.add(normalizeModFileKey(fileName));
   }
-
-  return results;
+  return expected;
 }
 
 async function findExtraMods(gameDir: string, manifest: ModpackManifest): Promise<string[]> {
-  // Cleanup is strictly restricted to mods/ (never saves/, screenshots/, logs/, options.txt, servers.dat, config/, etc.)
+  // Cleanup is strictly restricted to top-level *.jar files inside mods/
+  // (never subdirectories, non-.jar files, config/, saves/, resourcepacks/, shaderpacks/, options.txt, etc.)
   const modsDir = path.join(gameDir, 'mods');
   if (!(await fileExists(modsDir))) {
     return [];
   }
 
-  const expectedMods = new Set(
-    manifest.files
-      .map((f) => f.path)
-      .filter((relPath) => relPath.startsWith('mods/'))
-  );
+  let entries;
+  try {
+    entries = await readdir(modsDir, { withFileTypes: true });
+  } catch (error) {
+    logLauncher(
+      `Не удалось прочитать папку mods/ при проверке устаревших модов: ${describeErrorCause(error)}`,
+      'warn'
+    );
+    return [];
+  }
 
-  const localMods = await collectFilesInDir(gameDir, modsDir);
-  return localMods.filter((relPath) => !expectedMods.has(relPath));
-}
+  const expectedModKeys = collectExpectedModJarKeys(manifest);
+  const extraModRelPaths: string[] = [];
 
-async function pruneEmptyDirsInside(rootDir: string, currentDir: string): Promise<void> {
-  const entries = await readdir(currentDir, { withFileTypes: true });
   for (const entry of entries) {
-    if (entry.isDirectory()) {
-      await pruneEmptyDirsInside(rootDir, path.join(currentDir, entry.name));
+    if (!entry.isFile()) continue;
+    if (!entry.name.toLowerCase().endsWith('.jar')) continue;
+    if (!expectedModKeys.has(normalizeModFileKey(entry.name))) {
+      extraModRelPaths.push(`mods/${entry.name}`);
     }
   }
-  if (currentDir !== rootDir) {
-    const remaining = await readdir(currentDir);
-    if (remaining.length === 0) {
-      await rmdir(currentDir);
-    }
-  }
+
+  return extraModRelPaths;
 }
 
 async function cleanupExtraMods(gameDir: string, extraModRelPaths: string[]): Promise<string[]> {
@@ -283,19 +288,22 @@ async function cleanupExtraMods(gameDir: string, extraModRelPaths: string[]): Pr
     return [];
   }
 
-  const modsDir = path.resolve(gameDir, 'mods');
   const removed: string[] = [];
 
   for (const relPath of extraModRelPaths) {
-    if (!relPath.startsWith('mods/')) continue;
-    const fullPath = resolveSafeManagedPath(gameDir, relPath);
-    await rm(fullPath, { force: true });
-    removed.push(relPath);
-    logLauncher(`Удалён лишний мод: ${relPath}`, 'warn');
-  }
+    if (!isTopLevelModJarPath(relPath)) continue;
 
-  if (await fileExists(modsDir)) {
-    await pruneEmptyDirsInside(modsDir, modsDir);
+    try {
+      const fullPath = resolveSafeManagedPath(gameDir, relPath);
+      await rm(fullPath, { force: true });
+      removed.push(relPath);
+      logLauncher(`Удалён устаревший мод: ${relPath}`, 'warn');
+    } catch (error) {
+      logLauncher(
+        `Не удалось удалить устаревший мод ${relPath} (возможно, файл занят другим процессом): ${describeErrorCause(error)}`,
+        'warn'
+      );
+    }
   }
 
   return removed;
@@ -378,11 +386,12 @@ export async function getModpackStateSummary(params: {
   }
 
   // Quick readiness check (existence & size + version state + NeoForge profile)
+  const effectiveNeoforgeVersion = resolveEffectiveNeoForgeVersion(remoteManifest.neoforgeVersion);
   const neoforgeJsonPath = path.join(
     gameDir,
     'versions',
-    getNeoForgeVersionId(remoteManifest.neoforgeVersion),
-    `${getNeoForgeVersionId(remoteManifest.neoforgeVersion)}.json`
+    getNeoForgeVersionId(effectiveNeoforgeVersion),
+    `${getNeoForgeVersionId(effectiveNeoforgeVersion)}.json`
   );
   const hasNeoForge = await fileExists(neoforgeJsonPath);
 
@@ -406,7 +415,7 @@ export async function getModpackStateSummary(params: {
     status = 'not_installed';
   } else if (
     localState.modpackVersion !== remoteManifest.modpackVersion ||
-    localState.neoforgeVersion !== remoteManifest.neoforgeVersion ||
+    resolveEffectiveNeoForgeVersion(localState.neoforgeVersion) !== effectiveNeoforgeVersion ||
     missingOrOutdatedCount > 0 ||
     extraMods.length > 0
   ) {
@@ -533,9 +542,16 @@ export async function syncModpack(params: {
   });
 
   const extraMods = await findExtraMods(gameDir, manifest);
+  if (extraMods.length > 0) {
+    logLauncher(
+      `Обнаружено устаревших .jar файлов в mods/: ${extraMods.length}. Выполняется безопасная очистка...`
+    );
+  }
   const removedMods = await cleanupExtraMods(gameDir, extraMods);
-  if (removedMods.length > 0) {
-    logLauncher(`Очистка модов завершена: удалено ${removedMods.length} устаревших файлов`);
+  if (extraMods.length > 0) {
+    logLauncher(
+      `Очистка mods/ завершена: удалено ${removedMods.length} из ${extraMods.length} устаревших .jar файлов`
+    );
   }
 
   await writeLocalModpackState(gameDir, manifest);

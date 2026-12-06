@@ -1,8 +1,20 @@
 import type { ChildProcess } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { createMinecraftProcessWatcher, launch, MinecraftFolder, Version } from '@xmcl/core';
-import { APP_NAME, MIN_RAM_MB, NICKNAME_REGEX } from '@shared/constants';
+import {
+  createMinecraftProcessWatcher,
+  launch,
+  type LaunchOption,
+  MinecraftFolder,
+  Version
+} from '@xmcl/core';
+import {
+  APP_NAME,
+  AUTHLIB_INJECTOR_SERVER_ARG,
+  MIN_RAM_MB,
+  normalizeNeoForgeVersion,
+  resolveEffectiveNeoForgeVersion
+} from '@shared/constants';
 import type {
+  AccountsState,
   GameLaunchResult,
   GameStateEvent,
   LauncherSettings,
@@ -10,18 +22,13 @@ import type {
 } from '@shared/types';
 import { clampRamMb } from '../store';
 import { appendLog, classifyLogLevel, logLauncher } from '../utils/logger';
+import { getAccountsState } from './account-store';
+import { ensureValidAccountForLaunch } from './auth-service';
+import { ensureAuthlibInjector } from './authlib-injector';
 import { ensureClientInstalled } from './mc-installer';
 import { fetchManifest, syncModpack } from './modpack-sync';
 
 let activeProcess: ChildProcess | null = null;
-
-export function createOfflineUuid(nickname: string): string {
-  const digest = createHash('md5').update(`OfflinePlayer:${nickname}`, 'utf8').digest();
-  digest[6] = (digest[6] & 0x0f) | 0x30; // UUID version 3
-  digest[8] = (digest[8] & 0x3f) | 0x80; // RFC 4122 variant
-  const hex = digest.toString('hex');
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
-}
 
 function splitJvmArgs(rawArgs: string): string[] {
   const args: string[] = [];
@@ -31,6 +38,9 @@ function splitJvmArgs(rawArgs: string): string[] {
   while ((match = regex.exec(rawArgs)) !== null) {
     const token = match[1] ?? match[2] ?? match[0];
     if (token.startsWith('-Xmx') || token.startsWith('-Xms')) {
+      continue;
+    }
+    if (token.toLowerCase().includes('authlib-injector')) {
       continue;
     }
     args.push(token);
@@ -98,23 +108,36 @@ export async function launchModpackGame(params: {
   settings: LauncherSettings;
   onProgress: (event: ProgressEvent) => void;
   onGameState: (state: GameStateEvent) => void;
+  onAccountsUpdated?: (state: AccountsState) => void;
   onHideWindow?: () => void;
   onShowWindow?: () => void;
 }): Promise<GameLaunchResult> {
-  const { settings, onProgress, onGameState, onHideWindow, onShowWindow } = params;
+  const { settings, onProgress, onGameState, onAccountsUpdated, onHideWindow, onShowWindow } =
+    params;
 
   if (activeProcess && activeProcess.exitCode === null) {
     throw new Error('Игра уже запущена.');
   }
 
-  const nickname = settings.nickname.trim();
-  if (!NICKNAME_REGEX.test(nickname)) {
-    throw new Error(
-      'Некорректный никнейм. Используйте от 3 до 16 символов: латинские буквы, цифры и _.'
-    );
+  onProgress({
+    phase: 'preparing_auth',
+    message: 'Проверка активного аккаунта и сессии...',
+    percent: 0
+  });
+
+  const account = await ensureValidAccountForLaunch();
+  onAccountsUpdated?.(getAccountsState());
+
+  let authlibInjectorJarPath: string | undefined;
+  if (account.provider === 'elyby') {
+    authlibInjectorJarPath = await ensureAuthlibInjector(onProgress);
   }
 
-  logLauncher(`Подготовка к запуску игры для игрока ${nickname}...`);
+  const nickname = account.username;
+  const uuid = account.uuid;
+  const providerLabel = account.provider === 'microsoft' ? 'Microsoft' : 'Ely.by';
+
+  logLauncher(`Подготовка к запуску игры для игрока ${nickname} (${providerLabel})...`);
 
   onProgress({
     phase: 'checking_modpack',
@@ -123,10 +146,16 @@ export async function launchModpackGame(params: {
   });
 
   const manifest = await fetchManifest(settings.manifestUrl);
+  const effectiveNeoForgeVersion = resolveEffectiveNeoForgeVersion(manifest.neoforgeVersion);
+  if (effectiveNeoForgeVersion !== normalizeNeoForgeVersion(manifest.neoforgeVersion)) {
+    logLauncher(
+      `Целевая версия NeoForge обновлена с ${manifest.neoforgeVersion} на ${effectiveNeoForgeVersion}`
+    );
+  }
 
   const installResult = await ensureClientInstalled({
     gameDir: settings.gameDir,
-    neoforgeVersion: manifest.neoforgeVersion,
+    neoforgeVersion: effectiveNeoForgeVersion,
     forceVerify: false,
     onProgress
   });
@@ -148,7 +177,6 @@ export async function launchModpackGame(params: {
     percent: 95
   });
 
-  const uuid = createOfflineUuid(nickname);
   const mcFolder = MinecraftFolder.from(settings.gameDir);
   const resolvedVersion = await Version.parse(mcFolder, installResult.neoforgeVersionId);
   const extraJVMArgs = splitJvmArgs(settings.jvmArgs);
@@ -156,10 +184,25 @@ export async function launchModpackGame(params: {
   const minMemory = Math.min(maxMemory, MIN_RAM_MB);
 
   logLauncher(
-    `Запуск ${manifest.modpackName} v${manifest.modpackVersion} (${installResult.neoforgeVersionId}) — игрок ${nickname} [${uuid}], ОЗУ ${minMemory}–${maxMemory} МБ`
+    `Запуск ${manifest.modpackName} v${manifest.modpackVersion} (${installResult.neoforgeVersionId}) — игрок ${nickname} [${uuid}] (${providerLabel}), ОЗУ ${minMemory}–${maxMemory} МБ`
   );
 
-  const child = await launch({
+  const autoConnectServer = settings.autoConnectServer.trim();
+  if (settings.autoConnectEnabled && autoConnectServer.length > 0) {
+    logLauncher(`Автовход на сервер при загрузке игры: ${autoConnectServer}`);
+  } else if (settings.autoConnectEnabled) {
+    logLauncher(
+      'Автовход на сервер включён, но IP-адрес сервера не указан — запуск в главное меню.',
+      'warn'
+    );
+  }
+
+  // @xmcl/core runtime supports and defaults to 'msa', though LaunchOption['userType'] narrows to 'mojang' | 'legacy'
+  const userType = (
+    account.provider === 'microsoft' ? 'msa' : 'mojang'
+  ) as LaunchOption['userType'];
+
+  const launchOptions: LaunchOption = {
     gamePath: settings.gameDir,
     resourcePath: settings.gameDir,
     javaPath: installResult.java.path,
@@ -168,14 +211,27 @@ export async function launchModpackGame(params: {
       id: uuid,
       name: nickname
     },
-    accessToken: '0',
-    userType: 'mojang',
+    accessToken: account.accessToken,
+    userType,
     launcherName: APP_NAME,
     launcherBrand: '22Craft',
     minMemory,
     maxMemory,
-    extraJVMArgs
-  });
+    extraJVMArgs,
+    ...(settings.autoConnectEnabled && autoConnectServer.length > 0
+      ? { quickPlayMultiplayer: autoConnectServer }
+      : {}),
+    ...(account.provider === 'elyby' && authlibInjectorJarPath
+      ? {
+          yggdrasilAgent: {
+            jar: authlibInjectorJarPath,
+            server: AUTHLIB_INJECTOR_SERVER_ARG
+          }
+        }
+      : {})
+  };
+
+  const child = await launch(launchOptions);
 
   activeProcess = child;
 
@@ -259,6 +315,7 @@ export async function launchModpackGame(params: {
 
   return {
     pid,
+    provider: account.provider,
     uuid,
     nickname,
     neoforgeVersionId: installResult.neoforgeVersionId
