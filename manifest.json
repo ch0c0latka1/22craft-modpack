@@ -4,8 +4,8 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-06T12:22:15.024Z",
-  "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
+  "generatedAt": "2026-12-06T12:28:15.343Z",
+  "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/changelog.md",
   "managedDirectories": [
     "mods",
     "resourcepacks",
@@ -17,985 +17,985 @@
   "files": [
     {
       "path": "mods/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
       "sha256": "72f57a9ba621f18994a17c5882f2d7fa34d27fa3614c1073d49bd3deda61b8d8",
       "size": 84815086
     },
     {
       "path": "mods/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
-      "url": "https://githubusercontent.com/client/mods/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
       "sha256": "383006ac08cbe11ca778e5bc0eefbc651523e54977f4cae2de2328e1ec9137aa",
       "size": 122050
     },
     {
       "path": "mods/Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
-      "url": "https://githubusercontent.com/client/mods/Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
       "sha256": "e462f9da2b32d9dbad44ad7947c82b032fd3969bd56bc6815ff6d8aa11210bf9",
       "size": 18735758
     },
     {
       "path": "mods/BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/BrewinAndChewin-neoforge-4.5.0%2B1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/BrewinAndChewin-neoforge-4.5.0%2B1.21.1.jar",
       "sha256": "9f6581823c2449dde4ac1e9b4f5a7cc226c42e058e656741ab392f714f443971",
       "size": 1575450
     },
     {
       "path": "mods/Chunky-NeoForge-1.4.23.jar",
-      "url": "https://githubusercontent.com/client/mods/Chunky-NeoForge-1.4.23.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Chunky-NeoForge-1.4.23.jar",
       "sha256": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274",
       "size": 340572
     },
     {
       "path": "mods/Clumps-neoforge-1.21.1-19.0.0.1.jar",
-      "url": "https://githubusercontent.com/client/mods/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Clumps-neoforge-1.21.1-19.0.0.1.jar",
       "sha256": "b524ccdace2ef8fd19f5b2074f7de1103ac5065c52553f064c00e098346c293e",
       "size": 18382
     },
     {
       "path": "mods/ColdSweat-2.4.5.jar",
-      "url": "https://githubusercontent.com/client/mods/ColdSweat-2.4.5.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/ColdSweat-2.4.5.jar",
       "sha256": "94998dcaa29fe02ef1c610b775c0134ecece4249271773af216be6c8ff0c0f17",
       "size": 2749625
     },
     {
       "path": "mods/Corgilib-NeoForge-1.21.1-5.0.0.10.jar",
-      "url": "https://githubusercontent.com/client/mods/Corgilib-NeoForge-1.21.1-5.0.0.10.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Corgilib-NeoForge-1.21.1-5.0.0.10.jar",
       "sha256": "ae720bcc5bdff1483b0bfc7502ff885b5f27e4aaef920ba23c0f6d012c390f82",
       "size": 309788
     },
     {
       "path": "mods/CreativeCore_NEOFORGE_v2.13.57_mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/CreativeCore_NEOFORGE_v2.13.57_mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/CreativeCore_NEOFORGE_v2.13.57_mc1.21.1.jar",
       "sha256": "a7ca317e1ab47584c53e2071d24deece79ef0886b1ffb820d58d1e104508dd11",
       "size": 1240330
     },
     {
       "path": "mods/DiagonalFences-v21.1.1-1.21.1-NeoForge.jar",
-      "url": "https://githubusercontent.com/client/mods/DiagonalFences-v21.1.1-1.21.1-NeoForge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/DiagonalFences-v21.1.1-1.21.1-NeoForge.jar",
       "sha256": "361d1025a8a81f8e77d21da5332bd8390c80c316bae256f8513de97c9f6c9970",
       "size": 171557
     },
     {
       "path": "mods/DiagonalWalls-v21.1.2-1.21.1-NeoForge.jar",
-      "url": "https://githubusercontent.com/client/mods/DiagonalWalls-v21.1.2-1.21.1-NeoForge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/DiagonalWalls-v21.1.2-1.21.1-NeoForge.jar",
       "sha256": "9ea9e986a09f72c5a40b0ec571c64b802e16f0b4d15b0be452c1d71ceddd1726",
       "size": 167853
     },
     {
       "path": "mods/Ecliptic-Seasons-MultiMod-Patch-1.21.1-neoforge-0.32.1.jar",
-      "url": "https://githubusercontent.com/client/mods/Ecliptic-Seasons-MultiMod-Patch-1.21.1-neoforge-0.32.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Ecliptic-Seasons-MultiMod-Patch-1.21.1-neoforge-0.32.1.jar",
       "sha256": "45f7b189544562bf4bce0a65f30b8172630313f4b9d180b93189b53c9eb7ac87",
       "size": 340358
     },
     {
       "path": "mods/EclipticSeasons-1.21.1-neoforge-0.15.6.0.1.jar",
-      "url": "https://githubusercontent.com/client/mods/EclipticSeasons-1.21.1-neoforge-0.15.6.0.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/EclipticSeasons-1.21.1-neoforge-0.15.6.0.1.jar",
       "sha256": "94eb633df9a27ec9bcdaafd3836f85c816b9236cffaed554764ad1d355551070",
       "size": 10330095
     },
     {
       "path": "mods/EclipticSeasons-Bundles-0.18.1.jar",
-      "url": "https://githubusercontent.com/client/mods/EclipticSeasons-Bundles-0.18.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/EclipticSeasons-Bundles-0.18.1.jar",
       "sha256": "2aa474f78321fe6c89dc71e4fbf76cbe58705c6c0a5299b41338d6f2aabe2d17",
       "size": 828311
     },
     {
       "path": "mods/EclipticSeasons-VoxyCompact-1.21.1-neoforge-0.2.14-alpha-v3-2.jar",
-      "url": "https://githubusercontent.com/client/mods/EclipticSeasons-VoxyCompact-1.21.1-neoforge-0.2.14-alpha-v3-2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/EclipticSeasons-VoxyCompact-1.21.1-neoforge-0.2.14-alpha-v3-2.jar",
       "sha256": "ea9bbc2be1b05a595ee37dbe283c14aba07cad11fa08163548e873b6bd9ba24d",
       "size": 104819
     },
     {
       "path": "mods/ExtraBotany-1.21.1-1.0.4-NeoForge.jar",
-      "url": "https://githubusercontent.com/client/mods/ExtraBotany-1.21.1-1.0.4-NeoForge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/ExtraBotany-1.21.1-1.0.4-NeoForge.jar",
       "sha256": "d0554b57149b46beaefe38f11d20ded9b93dbbc954d4deb2939fd2f58cb19dad",
       "size": 6996224
     },
     {
       "path": "mods/FarmersDelight-1.21.1-1.3.4.jar",
-      "url": "https://githubusercontent.com/client/mods/FarmersDelight-1.21.1-1.3.4.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/FarmersDelight-1.21.1-1.3.4.jar",
       "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
       "size": 3160490
     },
     {
       "path": "mods/FastItemFrames-v21.1.6-1.21.1-NeoForge.jar",
-      "url": "https://githubusercontent.com/client/mods/FastItemFrames-v21.1.6-1.21.1-NeoForge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/FastItemFrames-v21.1.6-1.21.1-NeoForge.jar",
       "sha256": "e831a12ca075450295aa26c8862d641498f8031af10674d60a791d2f27be17be",
       "size": 98320
     },
     {
       "path": "mods/FramedBlocks-10.6.3.jar",
-      "url": "https://githubusercontent.com/client/mods/FramedBlocks-10.6.3.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/FramedBlocks-10.6.3.jar",
       "sha256": "4c2d7de3bee56eb2d0e4e336734c7fc15fcbeb4f20cfc320e747722386f61b66",
       "size": 4306766
     },
     {
       "path": "mods/ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar",
       "sha256": "7d7b1d7b9f71d5303e42b2fa45f222a5ab06e0ef5982abb6da5dd9cc449b3702",
       "size": 368896
     },
     {
       "path": "mods/Ixeris-4.6.11-1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/Ixeris-4.6.11-1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Ixeris-4.6.11-1.21.1-neoforge.jar",
       "sha256": "145c11cb7b0801a8111aea6eb645b8c1b36b1a44ca1d6f6df2bf1db37d082aa9",
       "size": 698847
     },
     {
       "path": "mods/Jade-1.21.1-NeoForge-15.10.6.jar",
-      "url": "https://githubusercontent.com/client/mods/Jade-1.21.1-NeoForge-15.10.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Jade-1.21.1-NeoForge-15.10.6.jar",
       "sha256": "276f1f65a20d04f536989c4f311949d770b52c440c23c2b904a08860f3c93810",
       "size": 726853
     },
     {
       "path": "mods/L_Ender's Cataclysm 1.21.1-3.33.jar",
-      "url": "https://githubusercontent.com/client/mods/L_Ender%27s%20Cataclysm%201.21.1-3.33.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/L_Ender%27s%20Cataclysm%201.21.1-3.33.jar",
       "sha256": "371956d0c2e3b56729ee93b955e936875d210e372fe734cdb74326d89ef79875",
       "size": 73375667
     },
     {
       "path": "mods/LivingWind-NeoForge-1.21.1-v1.4.2.jar",
-      "url": "https://githubusercontent.com/client/mods/LivingWind-NeoForge-1.21.1-v1.4.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/LivingWind-NeoForge-1.21.1-v1.4.2.jar",
       "sha256": "128f6ace6788ec2f029cd0161e5e8a1f35ab9f50de78e4f3c8784702cbf49788",
       "size": 20471037
     },
     {
       "path": "mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
-      "url": "https://githubusercontent.com/client/mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
       "sha256": "68e6f4201c5de97b77929a7215c9552495696ca6a3bf3ae4eacc34e135f6cc8b",
       "size": 73938
     },
     {
       "path": "mods/NaturesCompass-1.21.1-3.4.0-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/NaturesCompass-1.21.1-3.4.0-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/NaturesCompass-1.21.1-3.4.0-neoforge.jar",
       "sha256": "0e249ac11b2f916c5570d9679e188da652fa5664ba9cdb7be5dc9ff69497539c",
       "size": 224657
     },
     {
       "path": "mods/Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar",
-      "url": "https://githubusercontent.com/client/mods/Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Oh-The-Biomes-Weve-Gone-NeoForge-2.6.4.jar",
       "sha256": "e6e59b6a226a9d2b44c9806f4cca1ea2697f33b6bb8df89362c62e2239685b2a",
       "size": 20512921
     },
     {
       "path": "mods/Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.6.jar",
-      "url": "https://githubusercontent.com/client/mods/Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.6.jar",
       "sha256": "457fe8cb11b46c786b1e171ad0e000552e80e1f72cc6d48990ad2e322823390b",
       "size": 176815
     },
     {
       "path": "mods/Patchouli-1.21.1-93-NEOFORGE.jar",
-      "url": "https://githubusercontent.com/client/mods/Patchouli-1.21.1-93-NEOFORGE.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Patchouli-1.21.1-93-NEOFORGE.jar",
       "sha256": "959af52ed6640c316c3a8469203420be4aeea11ad6603890ba83bf48f5d9f993",
       "size": 646777
     },
     {
       "path": "mods/Platform-neoforge-1.21.1-1.4.2.jar",
-      "url": "https://githubusercontent.com/client/mods/Platform-neoforge-1.21.1-1.4.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Platform-neoforge-1.21.1-1.4.2.jar",
       "sha256": "56f63d73614e35841f6f8ac79d2eb2f7d8b9ff6414272eecac19274644c849ac",
       "size": 550771
     },
     {
       "path": "mods/Refurbished_Furniture_On_Create-Aeronautics's_fixes-NeoForge1.21.1-1.1.0.jar.disabled",
-      "url": "https://githubusercontent.com/client/mods/Refurbished_Furniture_On_Create-Aeronautics%27s_fixes-NeoForge1.21.1-1.1.0.jar.disabled",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Refurbished_Furniture_On_Create-Aeronautics%27s_fixes-NeoForge1.21.1-1.1.0.jar.disabled",
       "sha256": "cdda1dcdc37b8228352a392d8de210a10f1a7fe5ceb44bf573ad812ec11926f7",
       "size": 18910
     },
     {
       "path": "mods/Ribbits-1.21.1-NeoForge-4.1.6.jar.disabled",
-      "url": "https://githubusercontent.com/client/mods/Ribbits-1.21.1-NeoForge-4.1.6.jar.disabled",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Ribbits-1.21.1-NeoForge-4.1.6.jar.disabled",
       "sha256": "794223f5a91b8b80a962754b5180ec3e2472db6941e9b6c1cdd49324df628389",
       "size": 2215572
     },
     {
       "path": "mods/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
-      "url": "https://githubusercontent.com/client/mods/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
       "sha256": "edb34c388fe17ea88d0a7fd11174bbf8ae8f28a4c8ce886f1bf9a5cf0ebc36b8",
       "size": 120364
     },
     {
       "path": "mods/Terralith_1.21.1_v2.6.2_Neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/Terralith_1.21.1_v2.6.2_Neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Terralith_1.21.1_v2.6.2_Neoforge.jar",
       "sha256": "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546",
       "size": 2814865
     },
     {
       "path": "mods/ThirstWasReclaimed-1.21.1-3.0.7.jar",
-      "url": "https://githubusercontent.com/client/mods/ThirstWasReclaimed-1.21.1-3.0.7.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/ThirstWasReclaimed-1.21.1-3.0.7.jar",
       "sha256": "cac89d6d1c649986fe3a6af847d39b903d2fbd1725fdeb08ae554fe0a1947d3a",
       "size": 291583
     },
     {
       "path": "mods/TreeChop-1.21.1-neoforge-0.19.3.jar",
-      "url": "https://githubusercontent.com/client/mods/TreeChop-1.21.1-neoforge-0.19.3.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/TreeChop-1.21.1-neoforge-0.19.3.jar",
       "sha256": "2a5ec9cca187b4a031e9dd7e5eec8d0872f7d2bc355d88bda633021fa7eb71b0",
       "size": 517750
     },
     {
       "path": "mods/VanillaBackport-neoforge-1.21.1-1.2.2.jar",
-      "url": "https://githubusercontent.com/client/mods/VanillaBackport-neoforge-1.21.1-1.2.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/VanillaBackport-neoforge-1.21.1-1.2.2.jar",
       "sha256": "af66aa2458f21c691b5c0feb14439e15c72e14051ed592050df1b6bf8bdeb089",
       "size": 63870495
     },
     {
       "path": "mods/Voxy World Gen V2-neoforge-1.21.1-2.4.2.jar",
-      "url": "https://githubusercontent.com/client/mods/Voxy%20World%20Gen%20V2-neoforge-1.21.1-2.4.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/Voxy%20World%20Gen%20V2-neoforge-1.21.1-2.4.2.jar",
       "sha256": "a2c3851d1fcbdd2e116d15c79d916b508b8ae0f117bda05a5de90446f1b63265",
       "size": 247336
     },
     {
       "path": "mods/addonslib-neoforge-1.21.1-1.14.jar",
-      "url": "https://githubusercontent.com/client/mods/addonslib-neoforge-1.21.1-1.14.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/addonslib-neoforge-1.21.1-1.14.jar",
       "sha256": "788323e3a19258a073112f3b89161d51f3f9e283eee8d662a8c61c428fea8639",
       "size": 131893
     },
     {
       "path": "mods/alexscaves-2.0.10.jar",
-      "url": "https://githubusercontent.com/client/mods/alexscaves-2.0.10.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/alexscaves-2.0.10.jar",
       "sha256": "6fad35bf07fcb977aaa32d3fe05bf122150c6a30ed16b057385040207a3b788f",
       "size": 74900204
     },
     {
       "path": "mods/alexsmobs-1.22.17.jar",
-      "url": "https://githubusercontent.com/client/mods/alexsmobs-1.22.17.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/alexsmobs-1.22.17.jar",
       "sha256": "6e502855f79e4c9f2a11d560a9b88a3ab295aa378c44b0f0a0dd95f95d0301a6",
       "size": 26620546
     },
     {
       "path": "mods/almostunified-neoforge-1.21.1-1.4.2.jar",
-      "url": "https://githubusercontent.com/client/mods/almostunified-neoforge-1.21.1-1.4.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/almostunified-neoforge-1.21.1-1.4.2.jar",
       "sha256": "65202adf4dccf7b3033537e539e23eccc541c6a15ad88d87fa1c5a09ceb3359f",
       "size": 295093
     },
     {
       "path": "mods/ambientfx-0.2.0-mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/ambientfx-0.2.0-mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/ambientfx-0.2.0-mc1.21.1.jar",
       "sha256": "74597d869f1f2b4d031c778d67a25ee86f9864a60886158d36b7abfaf3946de2",
       "size": 168087
     },
     {
       "path": "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
-      "url": "https://githubusercontent.com/client/mods/appleskin-neoforge-mc1.21-3.0.9.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/appleskin-neoforge-mc1.21-3.0.9.jar",
       "sha256": "38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df",
       "size": 75804
     },
     {
       "path": "mods/aquamirae-neoforge-1.21.1-7.2.13.jar",
-      "url": "https://githubusercontent.com/client/mods/aquamirae-neoforge-1.21.1-7.2.13.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/aquamirae-neoforge-1.21.1-7.2.13.jar",
       "sha256": "665927e1edf73101f2014682659a756d2972f6fbff0f54b3db4fdebba288c8e2",
       "size": 26105694
     },
     {
       "path": "mods/architectury-13.0.12-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/architectury-13.0.12-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/architectury-13.0.12-neoforge.jar",
       "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
       "size": 584731
     },
     {
       "path": "mods/artifacts-neoforge-13.2.5.jar",
-      "url": "https://githubusercontent.com/client/mods/artifacts-neoforge-13.2.5.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/artifacts-neoforge-13.2.5.jar",
       "sha256": "e36a929420a0a616abdb28f5bbbdb866a426aa3bb78d1b39bc1183927c101ce6",
       "size": 1086922
     },
     {
       "path": "mods/balm-neoforge-1.21.1-21.0.68.jar",
-      "url": "https://githubusercontent.com/client/mods/balm-neoforge-1.21.1-21.0.68.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/balm-neoforge-1.21.1-21.0.68.jar",
       "sha256": "41aec12fadabbde86c6cad44b69996d6b23e1b8ac3a64ae64e4affeac82f18c5",
       "size": 786009
     },
     {
       "path": "mods/better_modlist-21.1.5.jar",
-      "url": "https://githubusercontent.com/client/mods/better_modlist-21.1.5.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/better_modlist-21.1.5.jar",
       "sha256": "3fbb4149b2a819ee796d0fe3f7fc216bb98c3a85f928cc0d7f108ad3643e2594",
       "size": 823891
     },
     {
       "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
       "sha256": "0446e9faa98b764ba010ac31e337d14ac96bbb2fbfeff9b599e1efd510dfde5a",
       "size": 1045389
     },
     {
       "path": "mods/block_factorys_bosses-2.1.2-neo-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/block_factorys_bosses-2.1.2-neo-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/block_factorys_bosses-2.1.2-neo-1.21.1.jar",
       "sha256": "9e230bd509e7aeb3af4c08125db0340734c0179d83483649a16e45c0ea085e8c",
       "size": 23943105
     },
     {
       "path": "mods/blockui-1.0.212-1.21.1-snapshot.jar",
-      "url": "https://githubusercontent.com/client/mods/blockui-1.0.212-1.21.1-snapshot.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/blockui-1.0.212-1.21.1-snapshot.jar",
       "sha256": "b7bab58b5f3d8eb722609005d628a0094d9220eb3b7edf4e0acd4ee9d592dca4",
       "size": 468141
     },
     {
       "path": "mods/born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
-      "url": "https://githubusercontent.com/client/mods/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar",
       "sha256": "a0271a24db8622434d9573c5e789d451a05c9211173885049284e1911e2499c7",
       "size": 11842184
     },
     {
       "path": "mods/burnt-1.10.5.4-neoforge-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/burnt-1.10.5.4-neoforge-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/burnt-1.10.5.4-neoforge-1.21.1.jar",
       "sha256": "152c7e380e7e88e299db96181f7190afad9a792aa29d51436db0ecabc7a76d68",
       "size": 9652725
     },
     {
       "path": "mods/burnt_basic-1.10.5.4-neoforge-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/burnt_basic-1.10.5.4-neoforge-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/burnt_basic-1.10.5.4-neoforge-1.21.1.jar",
       "sha256": "71ff335b2f9e910808c8da5c95fc366dcd23f0c8bbb2af3ea421859e2d774eb9",
       "size": 8829311
     },
     {
       "path": "mods/burnt_coldsweat_compat-1.0.0.jar",
-      "url": "https://githubusercontent.com/client/mods/burnt_coldsweat_compat-1.0.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/burnt_coldsweat_compat-1.0.0.jar",
       "sha256": "97c85e7a642ac5ad84f5456889778621ef827149a15f920ddc3a47851a395ca0",
       "size": 10464
     },
     {
       "path": "mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
-      "url": "https://githubusercontent.com/client/mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
       "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd",
       "size": 3717706
     },
     {
       "path": "mods/celestial_artifacts-2.0.5.jar",
-      "url": "https://githubusercontent.com/client/mods/celestial_artifacts-2.0.5.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/celestial_artifacts-2.0.5.jar",
       "sha256": "22580fa0f38ce45b96702f04c3413d52c3123f4f5c63cfcd6c343b9da3152bd5",
       "size": 738192
     },
     {
       "path": "mods/celestial_core-2.0.2.jar",
-      "url": "https://githubusercontent.com/client/mods/celestial_core-2.0.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/celestial_core-2.0.2.jar",
       "sha256": "632c59ff831e111694dc66129e0226b3dc167c5c0a145713894877b0983c8690",
       "size": 1587587
     },
     {
       "path": "mods/citadel-1.21.1-2.7.6.jar",
-      "url": "https://githubusercontent.com/client/mods/citadel-1.21.1-2.7.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/citadel-1.21.1-2.7.6.jar",
       "sha256": "9e12468c49e5a95b7adbf22b3b4d05bc55565989b89c40b985cd73bdfe63c3c2",
       "size": 3028943
     },
     {
       "path": "mods/cloth-config-15.0.140-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/cloth-config-15.0.140-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/cloth-config-15.0.140-neoforge.jar",
       "sha256": "65e722e0d98431a07c45f8bdd8d529a217cc8c175fde1740248bd5c1b4f3c0d4",
       "size": 1163890
     },
     {
       "path": "mods/coldsweat_aeronautics_compat-0.1.0.jar",
-      "url": "https://githubusercontent.com/client/mods/coldsweat_aeronautics_compat-0.1.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/coldsweat_aeronautics_compat-0.1.0.jar",
       "sha256": "6f9bedc3836ad2d3276aff0d06776452863da794eb4389b2ca9c5026df0d2703",
       "size": 16589
     },
     {
       "path": "mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
       "sha256": "41674df89ec29fed6ec5518a8a9029c88a2ecd6cfbd82193772146dd7cd6259a",
       "size": 514652
     },
     {
       "path": "mods/connectivity-1.21.1-7.7.jar",
-      "url": "https://githubusercontent.com/client/mods/connectivity-1.21.1-7.7.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/connectivity-1.21.1-7.7.jar",
       "sha256": "d2f7cecb93199139c4ff783161c4b9ec106589f72bb3febe85349178e7547cf3",
       "size": 115891
     },
     {
       "path": "mods/cookingforblockheads-neoforge-1.21.1-21.1.26.jar",
-      "url": "https://githubusercontent.com/client/mods/cookingforblockheads-neoforge-1.21.1-21.1.26.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/cookingforblockheads-neoforge-1.21.1-21.1.26.jar",
       "sha256": "f2be023cfc4e05d743047789a2c865a55c4b0651f01537babf0f4fb279936064",
       "size": 1270630
     },
     {
       "path": "mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
       "sha256": "6328049755735159c55f5918ac301cff53a8d8790c3fe63e32e7d8a0e37f123f",
       "size": 92722
     },
     {
       "path": "mods/countryroads-1.0.0-beta.10-1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/countryroads-1.0.0-beta.10-1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/countryroads-1.0.0-beta.10-1.21.1-neoforge.jar",
       "sha256": "7f1f977b15c0880ca9b250d7072b84983a74cf00c48a33260a2cc0d5bc069574",
       "size": 784737
     },
     {
       "path": "mods/create-1.21.1-6.0.10.jar",
-      "url": "https://githubusercontent.com/client/mods/create-1.21.1-6.0.10.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/create-1.21.1-6.0.10.jar",
       "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
       "size": 19123767
     },
     {
       "path": "mods/create-aeronautics-bundled-1.21.1-1.3.3.jar",
-      "url": "https://githubusercontent.com/client/mods/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/create-aeronautics-bundled-1.21.1-1.3.3.jar",
       "sha256": "f430c52eedc1a20f7458c9f5b07cc212fe90869bd302c69c6dedf7b75a2a5c9f",
       "size": 33133981
     },
     {
       "path": "mods/create_cold_sweat-1.1.2.jar",
-      "url": "https://githubusercontent.com/client/mods/create_cold_sweat-1.1.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/create_cold_sweat-1.1.2.jar",
       "sha256": "7b9260cef82a343e68c7fdbbfd8a955c1cf3bdf1f52b09989ca7971e3cce1224",
       "size": 214958
     },
     {
       "path": "mods/createbetterfps-1.21.1-1.1.5.jar",
-      "url": "https://githubusercontent.com/client/mods/createbetterfps-1.21.1-1.1.5.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/createbetterfps-1.21.1-1.1.5.jar",
       "sha256": "13fff8caa3fd6de652d12f8a989180c502bc11009e2a16bb0f89bb47fa57bac3",
       "size": 26542
     },
     {
       "path": "mods/createfurnitureseats-5.0.jar",
-      "url": "https://githubusercontent.com/client/mods/createfurnitureseats-5.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/createfurnitureseats-5.0.jar",
       "sha256": "cae0cbda3d5e190fab5b06136e2b59620757d2c0d670aa091873ad203fe54524",
       "size": 86754
     },
     {
       "path": "mods/culturaldelights-1.21.1-0.19.8.jar",
-      "url": "https://githubusercontent.com/client/mods/culturaldelights-1.21.1-0.19.8.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/culturaldelights-1.21.1-0.19.8.jar",
       "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc",
       "size": 1004043
     },
     {
       "path": "mods/cupboard-1.21.1-4.2.jar",
-      "url": "https://githubusercontent.com/client/mods/cupboard-1.21.1-4.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/cupboard-1.21.1-4.2.jar",
       "sha256": "5162922647fe07c7b9f446870915b57ddd0ae9dcf56b243611130fea30f2f77a",
       "size": 30517
     },
     {
       "path": "mods/curios-neoforge-9.6.1+1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/curios-neoforge-9.6.1%2B1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/curios-neoforge-9.6.1%2B1.21.1.jar",
       "sha256": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
       "size": 411934
     },
     {
       "path": "mods/diegesis-neoforge-1.21.1-1.0.0-beta.22.jar",
-      "url": "https://githubusercontent.com/client/mods/diegesis-neoforge-1.21.1-1.0.0-beta.22.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/diegesis-neoforge-1.21.1-1.0.0-beta.22.jar",
       "sha256": "f920b727939c05d569979c7c865002ff1d98e5d23bcc5f24dd54c25f1e316752",
       "size": 1433711
     },
     {
       "path": "mods/displaydelight-1.7.0.jar",
-      "url": "https://githubusercontent.com/client/mods/displaydelight-1.7.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/displaydelight-1.7.0.jar",
       "sha256": "4a77575139aa2fd1e1887243461e4f5cf1a532ac0a3a4d3a80c469d07a6df55c",
       "size": 1144367
     },
     {
       "path": "mods/domum-ornamentum-1.0.237-snapshot-main.jar",
-      "url": "https://githubusercontent.com/client/mods/domum-ornamentum-1.0.237-snapshot-main.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/domum-ornamentum-1.0.237-snapshot-main.jar",
       "sha256": "1c420344edbf2c78837dfa3137a29bb65cffe24c01b5c57df9546c33ae24bb77",
       "size": 1151617
     },
     {
       "path": "mods/effectual-neoforge-1.4.2-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/effectual-neoforge-1.4.2-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/effectual-neoforge-1.4.2-1.21.1.jar",
       "sha256": "dd4cc184817c300fb514f64067be05ecd98f71e44314cea454d7dcd6d4398d8f",
       "size": 331597
     },
     {
       "path": "mods/entityculling-neoforge-1.12.2-mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/entityculling-neoforge-1.12.2-mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/entityculling-neoforge-1.12.2-mc1.21.1.jar",
       "sha256": "9b4cf7678e8d3e5ee6a2110ca56d5be247c89bce28269804723f2c16c4c2f914",
       "size": 1524256
     },
     {
       "path": "mods/extrasounds-1.5.6+1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/extrasounds-1.5.6%2B1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/extrasounds-1.5.6%2B1.21.1-neoforge.jar",
       "sha256": "24f81dcf0965503733ec110b107b8180f0a80a489fe70554734bd01c947f311e",
       "size": 376588
     },
     {
       "path": "mods/farmersrespite-1.21.1-3.0.1.jar",
-      "url": "https://githubusercontent.com/client/mods/farmersrespite-1.21.1-3.0.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/farmersrespite-1.21.1-3.0.1.jar",
       "sha256": "ccf779c2fce248e430301450eb06ea9767b0f442da216da99667cff2d4935fd3",
       "size": 673199
     },
     {
       "path": "mods/farmingforblockheads-neoforge-1.21.1-21.1.14.jar",
-      "url": "https://githubusercontent.com/client/mods/farmingforblockheads-neoforge-1.21.1-21.1.14.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/farmingforblockheads-neoforge-1.21.1-21.1.14.jar",
       "sha256": "473e1e2fe970df030119f4d1e0214bcf0fd9b1673912c63bf6c5b5a75e65d2de",
       "size": 895570
     },
     {
       "path": "mods/fastboot-1.21.x-v1.3neo.jar",
-      "url": "https://githubusercontent.com/client/mods/fastboot-1.21.x-v1.3neo.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/fastboot-1.21.x-v1.3neo.jar",
       "sha256": "23f44f8b2c479a4242f070e118c6dfe8084942b12d125743e784e121d076ad8d",
       "size": 9085
     },
     {
       "path": "mods/fastpaintings-1.21-1.3.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/fastpaintings-1.21-1.3.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/fastpaintings-1.21-1.3.1-neoforge.jar",
       "sha256": "28a730a18cc90f536f6bd201a0119fd8bfe3bf40d8b744c892f40c749ca3e8db",
       "size": 155814
     },
     {
       "path": "mods/ferritecore-7.0.3-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/ferritecore-7.0.3-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/ferritecore-7.0.3-neoforge.jar",
       "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
       "size": 121559
     },
     {
       "path": "mods/fragmentum-5.5.0-1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/fragmentum-5.5.0-1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/fragmentum-5.5.0-1.21.1-neoforge.jar",
       "sha256": "39cd62eff870c62040b1c4e4dd880bf83ba1cde6fc63826eda4cfc52f5993c78",
       "size": 8063221
     },
     {
       "path": "mods/framework-neoforge-1.21.1-0.13.11.jar",
-      "url": "https://githubusercontent.com/client/mods/framework-neoforge-1.21.1-0.13.11.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/framework-neoforge-1.21.1-0.13.11.jar",
       "sha256": "429ea90a162d7c25c1463ee60979e4d7b1ddb525d9384a3a2a2f45d70bda03f5",
       "size": 387334
     },
     {
       "path": "mods/fruitsdelight-1.2.14+2.jar",
-      "url": "https://githubusercontent.com/client/mods/fruitsdelight-1.2.14%2B2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/fruitsdelight-1.2.14%2B2.jar",
       "sha256": "d232020cd52323d90b4611b2e919ae64f5f10031bc0c428a26ea8a5de30149c7",
       "size": 1929472
     },
     {
       "path": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar",
       "sha256": "414782aba00502349da192c1affcd4cbaf653119ec26605453f1b0690b3f8cc5",
       "size": 2392720
     },
     {
       "path": "mods/geckolib-neoforge-1.21.1-4.9.6.jar",
-      "url": "https://githubusercontent.com/client/mods/geckolib-neoforge-1.21.1-4.9.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/geckolib-neoforge-1.21.1-4.9.6.jar",
       "sha256": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
       "size": 639024
     },
     {
       "path": "mods/handson_delight-neoforge-1.21.1-1.9.0.jar",
-      "url": "https://githubusercontent.com/client/mods/handson_delight-neoforge-1.21.1-1.9.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/handson_delight-neoforge-1.21.1-1.9.0.jar",
       "sha256": "5acd86874fe268e63dfd7e8832200a5c717ec0e0cdb3e6cbab926e793f109bc2",
       "size": 2156444
     },
     {
       "path": "mods/handson_furniture-neoforge-1.21.1-1.3.0.jar",
-      "url": "https://githubusercontent.com/client/mods/handson_furniture-neoforge-1.21.1-1.3.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/handson_furniture-neoforge-1.21.1-1.3.0.jar",
       "sha256": "6f88857918eb1c9e9035a418083df7e74c6008ead6f2bc3e95178de78d311a3e",
       "size": 440830
     },
     {
       "path": "mods/handson_letsdo-neoforge-1.21.1-1.3.2.jar",
-      "url": "https://githubusercontent.com/client/mods/handson_letsdo-neoforge-1.21.1-1.3.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/handson_letsdo-neoforge-1.21.1-1.3.2.jar",
       "sha256": "803b79e752718e21795a798cb6aa69932bfe527586945b1e457f23131ca7f635",
       "size": 1291051
     },
     {
       "path": "mods/healthbars-v21.1.1-mc1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/healthbars-v21.1.1-mc1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/healthbars-v21.1.1-mc1.21.1-neoforge.jar",
       "sha256": "379f00d9f64f7460b8dfd497045a60fb2e30a1c70c6746eca62225a75145130b",
       "size": 113371
     },
     {
       "path": "mods/immersive_furniture-neoforge-0.5.0+1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/immersive_furniture-neoforge-0.5.0%2B1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/immersive_furniture-neoforge-0.5.0%2B1.21.1.jar",
       "sha256": "f630f4fc9f12356dfa68502084d003846cf94db577bd8ab3de442077cb04755e",
       "size": 1100382
     },
     {
       "path": "mods/immersive_optimization-neoforge-1.21.1-0.2.0.jar",
-      "url": "https://githubusercontent.com/client/mods/immersive_optimization-neoforge-1.21.1-0.2.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/immersive_optimization-neoforge-1.21.1-0.2.0.jar",
       "sha256": "c30f5f599558f9776fac7f033b1e9774e5d2f9bba3c00e34d2f8b25022344de7",
       "size": 56122
     },
     {
       "path": "mods/immersive_paintings-neoforge-1.21.1-0.8.2.jar",
-      "url": "https://githubusercontent.com/client/mods/immersive_paintings-neoforge-1.21.1-0.8.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/immersive_paintings-neoforge-1.21.1-0.8.2.jar",
       "sha256": "e546b5c9dfe17d5ccb0d44dd6e62860ea990070d60b1c26111ffd47d09da676b",
       "size": 5562421
     },
     {
       "path": "mods/immersivethunder-neoforge-1.21.1-1.3.0.jar",
-      "url": "https://githubusercontent.com/client/mods/immersivethunder-neoforge-1.21.1-1.3.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/immersivethunder-neoforge-1.21.1-1.3.0.jar",
       "sha256": "8793796f571d023ad3c9bd19bdaacf862a934c236b02b58f764f0a6e46b43640",
       "size": 3306839
     },
     {
       "path": "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
       "sha256": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314",
       "size": 2540723
     },
     {
       "path": "mods/irons_lib-1.21.1-2.4.0.jar",
-      "url": "https://githubusercontent.com/client/mods/irons_lib-1.21.1-2.4.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/irons_lib-1.21.1-2.4.0.jar",
       "sha256": "bb283384114f1f872b982b2abceed073e69eb345451af2b14a966a532662a3cd",
       "size": 490515
     },
     {
       "path": "mods/irons_spellbooks-1.21.1-3.16.4.jar",
-      "url": "https://githubusercontent.com/client/mods/irons_spellbooks-1.21.1-3.16.4.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/irons_spellbooks-1.21.1-3.16.4.jar",
       "sha256": "c4db1ace9dc8b7440e53186c1f481d967af23a936abbcca372f6317cd354f9fd",
       "size": 13900016
     },
     {
       "path": "mods/jei-1.21.1-neoforge-19.76.1.484.jar",
-      "url": "https://githubusercontent.com/client/mods/jei-1.21.1-neoforge-19.76.1.484.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/jei-1.21.1-neoforge-19.76.1.484.jar",
       "sha256": "792672a26e6f301916d2e234ca90311a3d9bc4ca2681fb2e4b967b07a97f0554",
       "size": 7104181
     },
     {
       "path": "mods/justzoom_neoforge_3.1.0_MC_1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/justzoom_neoforge_3.1.0_MC_1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/justzoom_neoforge_3.1.0_MC_1.21.1.jar",
       "sha256": "636885577b2ec47b10abeb62d0f35d5b2267c88ed5c43ed7ea9b3955858cb314",
       "size": 168109
     },
     {
       "path": "mods/kaleidoscope_ImmersiveEating-neoforge1.21.1-1.5.6.jar",
-      "url": "https://githubusercontent.com/client/mods/kaleidoscope_ImmersiveEating-neoforge1.21.1-1.5.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/kaleidoscope_ImmersiveEating-neoforge1.21.1-1.5.6.jar",
       "sha256": "592f9752bb4c71d4e7d8ee5f220cac7c5748412bc3b430079e01cf1bb0e1d635",
       "size": 2737935
     },
     {
       "path": "mods/kaleidoscopecookery-1.7.0-neoforge-mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/kaleidoscopecookery-1.7.0-neoforge-mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/kaleidoscopecookery-1.7.0-neoforge-mc1.21.1.jar",
       "sha256": "49f61b54e38298d90bccd22d23af4ae2a43a5c260c97f2c90941845f11bd0aff",
       "size": 3696498
     },
     {
       "path": "mods/kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/kaleidoscopetavern-1.2.0-neoforge%2Bmc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/kaleidoscopetavern-1.2.0-neoforge%2Bmc1.21.1.jar",
       "sha256": "03f35e1e614953b22cd1f5e34345613f3a6a283bf1b1c99659b57d58970edeff",
       "size": 1708047
     },
     {
       "path": "mods/konkrete_neoforge_1.9.9_MC_1.21.jar",
-      "url": "https://githubusercontent.com/client/mods/konkrete_neoforge_1.9.9_MC_1.21.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/konkrete_neoforge_1.9.9_MC_1.21.jar",
       "sha256": "791c5538751dd3015ef3a2ce92d98719e1a28a48ebbd817b78506771256654cd",
       "size": 618842
     },
     {
       "path": "mods/kotlinforforge-5.13.0-all.jar",
-      "url": "https://githubusercontent.com/client/mods/kotlinforforge-5.13.0-all.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/kotlinforforge-5.13.0-all.jar",
       "sha256": "1aa52c3e992d8ee4d1b9e9bdb0c62bf7ad03845195136d63f312ade6f30809de",
       "size": 7364729
     },
     {
       "path": "mods/letsdo-candlelight-neoforge-2.1.16.jar",
-      "url": "https://githubusercontent.com/client/mods/letsdo-candlelight-neoforge-2.1.16.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/letsdo-candlelight-neoforge-2.1.16.jar",
       "sha256": "1360c5ba9143be4c0e81de712ca1a0c988817e4566e116662f56d11d9d559cfe",
       "size": 2490556
     },
     {
       "path": "mods/letsdo-farm_and_charm-neoforge-1.1.30.jar",
-      "url": "https://githubusercontent.com/client/mods/letsdo-farm_and_charm-neoforge-1.1.30.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/letsdo-farm_and_charm-neoforge-1.1.30.jar",
       "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd",
       "size": 2875644
     },
     {
       "path": "mods/letsdo-foundation-neoforge-1.1.0.jar",
-      "url": "https://githubusercontent.com/client/mods/letsdo-foundation-neoforge-1.1.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/letsdo-foundation-neoforge-1.1.0.jar",
       "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1",
       "size": 784047
     },
     {
       "path": "mods/letsdo-furniture-neoforge-1.1.11.jar",
-      "url": "https://githubusercontent.com/client/mods/letsdo-furniture-neoforge-1.1.11.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/letsdo-furniture-neoforge-1.1.11.jar",
       "sha256": "a0fe29279052239babd54bedb1b1356123837e451fd8a34187293379863dde0b",
       "size": 4096125
     },
     {
       "path": "mods/letsdo-hearth_and_timber-neoforge-1.0.5.jar",
-      "url": "https://githubusercontent.com/client/mods/letsdo-hearth_and_timber-neoforge-1.0.5.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/letsdo-hearth_and_timber-neoforge-1.0.5.jar",
       "sha256": "3ffd1889b3200c3fd58596e3a1efda12a434d5085041f762dd837f0c26f54545",
       "size": 2380063
     },
     {
       "path": "mods/lionfishapi-3.1.jar",
-      "url": "https://githubusercontent.com/client/mods/lionfishapi-3.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/lionfishapi-3.1.jar",
       "sha256": "aeebf0692650afbbc78259c0d4e3d5b7edf037707e8ae5d56045066d83a19cf6",
       "size": 91596
     },
     {
       "path": "mods/lithium-neoforge-0.15.4+mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/lithium-neoforge-0.15.4%2Bmc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/lithium-neoforge-0.15.4%2Bmc1.21.1.jar",
       "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
       "size": 774220
     },
     {
       "path": "mods/lithostitched-1.8.1-neoforge-21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/lithostitched-1.8.1-neoforge-21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/lithostitched-1.8.1-neoforge-21.1.jar",
       "sha256": "e0da669fa5facc61a09b9b7bae21b322993de1fcd1eb05787adffb7309598cca",
       "size": 1023751
     },
     {
       "path": "mods/majruszs-difficulty-neoforge-1.21.1-1.1.8.jar",
-      "url": "https://githubusercontent.com/client/mods/majruszs-difficulty-neoforge-1.21.1-1.1.8.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/majruszs-difficulty-neoforge-1.21.1-1.1.8.jar",
       "sha256": "3cf3bdd71239c03383624e3d400c5de9cdaccb9d2ddea08a2224f9bea6c92265",
       "size": 1242313
     },
     {
       "path": "mods/mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
       "sha256": "070b817d3282760d9789b22ce13779613c8b558e02012fd5884d343175d88fd9",
       "size": 661387
     },
     {
       "path": "mods/mcw-doors-1.1.5-mc1.21.1neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/mcw-doors-1.1.5-mc1.21.1neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mcw-doors-1.1.5-mc1.21.1neoforge.jar",
       "sha256": "87261e309f5e10c9910169d5acbba613cab3a2d2270698b0bd47e657a45b0518",
       "size": 1190404
     },
     {
       "path": "mods/mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
       "sha256": "819fda8059b210e9de8b9275c8b8e0d931054af5a5ad47771c72d9fd4ab85e88",
       "size": 2080436
     },
     {
       "path": "mods/mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar",
       "sha256": "8970c40ec622edd34c9b055226b403af08ab441c77303a6dc625ae18005f8184",
       "size": 1261268
     },
     {
       "path": "mods/mcw-roofs-2.3.2-mc1.21.1neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/mcw-roofs-2.3.2-mc1.21.1neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mcw-roofs-2.3.2-mc1.21.1neoforge.jar",
       "sha256": "25c79def993a24b05b0f8494ee9417717d469bc000d5ed7c219b47dcc3b3e9c8",
       "size": 1784829
     },
     {
       "path": "mods/mcwbyg-neoforge-1.21.1-1.6.jar",
-      "url": "https://githubusercontent.com/client/mods/mcwbyg-neoforge-1.21.1-1.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mcwbyg-neoforge-1.21.1-1.6.jar",
       "sha256": "6bc040bed93f91e100b9950dddc91bdd91f27ee0fd9bd160377be51a8ba80e1a",
       "size": 12774131
     },
     {
       "path": "mods/mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
-      "url": "https://githubusercontent.com/client/mods/mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
       "sha256": "c42510938584eda0aae134003e367d745fd32ceac1836221cecac4cbc7bfa3a1",
       "size": 347249
     },
     {
       "path": "mods/minecolonies-1.1.1431-1.21.1-snapshot.jar",
-      "url": "https://githubusercontent.com/client/mods/minecolonies-1.1.1431-1.21.1-snapshot.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/minecolonies-1.1.1431-1.21.1-snapshot.jar",
       "sha256": "18e27c28587f16ce306cf06bc27bd7af64332e5a07d0794f766fa18e13dc0d96",
       "size": 77962973
     },
     {
       "path": "mods/modernfix-neoforge-5.28.0-mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/modernfix-neoforge-5.28.0-mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/modernfix-neoforge-5.28.0-mc1.21.1.jar",
       "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a",
       "size": 643128
     },
     {
       "path": "mods/moonlight-1.21.1-3.9.2-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/moonlight-1.21.1-3.9.2-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/moonlight-1.21.1-3.9.2-neoforge.jar",
       "sha256": "e76335a75894a88cdb1991c49e7c6955a49c2a89e95207f8c659cd94ad3da87c",
       "size": 2392620
     },
     {
       "path": "mods/moreculling-neoforge-1.21.1-1.0.11.jar",
-      "url": "https://githubusercontent.com/client/mods/moreculling-neoforge-1.21.1-1.0.11.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/moreculling-neoforge-1.21.1-1.0.11.jar",
       "sha256": "fbde3e7f2d0489c465c6b9f1642e53b9ef9b07126b505ab0193fa8679f0466e1",
       "size": 337255
     },
     {
       "path": "mods/mowziesmobs-1.21.1-1.8.2.jar",
-      "url": "https://githubusercontent.com/client/mods/mowziesmobs-1.21.1-1.8.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/mowziesmobs-1.21.1-1.8.2.jar",
       "sha256": "b8e7e39fb6430326de7fbb193db56588ee8bd04d0054527924fe588f37131e4f",
       "size": 36042925
     },
     {
       "path": "mods/multipiston-1.2.58-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/multipiston-1.2.58-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/multipiston-1.2.58-1.21.1.jar",
       "sha256": "7ca26db4648589b7f76694c249d5096c0c0afb7615fe6adf9f638c6c825c15e7",
       "size": 34139
     },
     {
       "path": "mods/munch-neoforge-1.0.5-mc1.21-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/munch-neoforge-1.0.5-mc1.21-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/munch-neoforge-1.0.5-mc1.21-1.21.1.jar",
       "sha256": "bcee6c8404e5d294f267a1ac35e5ed90a35d8a7f6beb13112e6f3856b2779f3d",
       "size": 83851
     },
     {
       "path": "mods/nutritionalbalance-1.21.1-7.0.4.jar",
-      "url": "https://githubusercontent.com/client/mods/nutritionalbalance-1.21.1-7.0.4.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/nutritionalbalance-1.21.1-7.0.4.jar",
       "sha256": "7783a2525127bfccff8f0af0e53196b823c9515606c58938b78adadab6852937",
       "size": 361044
     },
     {
       "path": "mods/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
-      "url": "https://githubusercontent.com/client/mods/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
       "sha256": "2979a8a3f44e5d5df4f9f6315d18c220f3debf736bb8a2c2740acdfb13bd820f",
       "size": 46623
     },
     {
       "path": "mods/particle_core-0.3.3+1.21+neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/particle_core-0.3.3%2B1.21%2Bneoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/particle_core-0.3.3%2B1.21%2Bneoforge.jar",
       "sha256": "38c05981d1dc8428c7ab1130b9ec7f05bca1b70f909aba9c454c9611702a8dda",
       "size": 138375
     },
     {
       "path": "mods/particlerain-4.0.4-1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/particlerain-4.0.4-1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/particlerain-4.0.4-1.21.1-neoforge.jar",
       "sha256": "a14df1ac5a47ebad501b3f2b8e8d008317de220b6b209d56ac8f445970851421",
       "size": 626707
     },
     {
       "path": "mods/player-animation-lib-forge-2.0.4+1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
       "sha256": "dbe5de45f5cd60c0e5e47af14e6d564534a98456e973cf670cb881f6938eee92",
       "size": 203149
     },
     {
       "path": "mods/polymorph-neoforge-1.2.0+1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/polymorph-neoforge-1.2.0%2B1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/polymorph-neoforge-1.2.0%2B1.21.1.jar",
       "sha256": "4a09b7a3c8ea4f5b79acadb405a18140fe20d882e6930403c46cc7ad49c5ec06",
       "size": 172671
     },
     {
       "path": "mods/puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
       "sha256": "cb02de7e1d4a133746ec7b43a64eddc2cb621122cdc49e134a15272f456c31f2",
       "size": 1451120
     },
     {
       "path": "mods/refurbished_furniture-neoforge-1.21.1-1.0.22.jar",
-      "url": "https://githubusercontent.com/client/mods/refurbished_furniture-neoforge-1.21.1-1.0.22.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/refurbished_furniture-neoforge-1.21.1-1.0.22.jar",
       "sha256": "953a7840261eb79959769a97caa60cba2ee141700a4cbe208825268327136bdf",
       "size": 7133477
     },
     {
       "path": "mods/regions-unexplored-0.6.3-neoforge-21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/regions-unexplored-0.6.3-neoforge-21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/regions-unexplored-0.6.3-neoforge-21.1.jar",
       "sha256": "e7f2edd7bab869c2e566b1b251ea54c6b95834205276bf3a302859d72d9d0c9b",
       "size": 6641783
     },
     {
       "path": "mods/sable-neoforge-1.21.1-2.0.6.jar",
-      "url": "https://githubusercontent.com/client/mods/sable-neoforge-1.21.1-2.0.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/sable-neoforge-1.21.1-2.0.6.jar",
       "sha256": "9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2",
       "size": 12986135
     },
     {
       "path": "mods/sodium-extra-neoforge-0.9.5+mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/sodium-extra-neoforge-0.9.5%2Bmc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/sodium-extra-neoforge-0.9.5%2Bmc1.21.1.jar",
       "sha256": "37c33efdee16fc515392fd422b6ec8769cbc1079f6a2eb6cff2072411d511faf",
       "size": 483373
     },
     {
       "path": "mods/sodium-neoforge-0.8.13+mc1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/sodium-neoforge-0.8.13%2Bmc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/sodium-neoforge-0.8.13%2Bmc1.21.1.jar",
       "sha256": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
       "size": 1292934
     },
     {
       "path": "mods/sophisticatedbackpacks-1.21.1-3.26.23.2263.jar",
-      "url": "https://githubusercontent.com/client/mods/sophisticatedbackpacks-1.21.1-3.26.23.2263.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/sophisticatedbackpacks-1.21.1-3.26.23.2263.jar",
       "sha256": "e2338365cefabf06de418f52c4af9d25a9b4ac1031001da3dd4dc7f32d324cb4",
       "size": 1272053
     },
     {
       "path": "mods/sophisticatedcore-1.21.1-1.5.44.2506.jar",
-      "url": "https://githubusercontent.com/client/mods/sophisticatedcore-1.21.1-1.5.44.2506.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/sophisticatedcore-1.21.1-1.5.44.2506.jar",
       "sha256": "4c4627c6898424c55c2ee3d0e989aa0ec9a6ea40ad51741fd7ce6713ae580049",
       "size": 1857408
     },
     {
       "path": "mods/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
-      "url": "https://githubusercontent.com/client/mods/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
       "sha256": "108cac1fe49d0dc210183d69787db5a359cdc03c5b580eb8ab0208be7f072982",
       "size": 204230
     },
     {
       "path": "mods/spark-1.10.124-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/spark-1.10.124-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/spark-1.10.124-neoforge.jar",
       "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db",
       "size": 3642581
     },
     {
       "path": "mods/structurize-1.0.840-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/structurize-1.0.840-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/structurize-1.0.840-1.21.1.jar",
       "sha256": "604a4671b401ca40d0ead6547cfbcb58c37efccd1dc88f4d703e064671999e1b",
       "size": 1064831
     },
     {
       "path": "mods/stylecolonies-1.15.68-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/stylecolonies-1.15.68-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/stylecolonies-1.15.68-1.21.1.jar",
       "sha256": "c5a6075394a7e83b26f843e266f17762272b640ba5e7cff0f0d1860f058e3b62",
       "size": 31223971
     },
     {
       "path": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
       "sha256": "04bf0c80070fdcafd4dfc2f8a259d32ec7abc7c31b7667e00d01d67e77d5c7f0",
       "size": 13944698
     },
     {
       "path": "mods/tectonic-3.0.28-neoforge-21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/tectonic-3.0.28-neoforge-21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/tectonic-3.0.28-neoforge-21.1.jar",
       "sha256": "cf188c70e7dd94f6e3a81cef9fe99f1151f13217809f7576aaedb0c3e6547ae1",
       "size": 451757
     },
     {
       "path": "mods/tlib-neoforge-1.5.0-1.21.1.jar",
-      "url": "https://githubusercontent.com/client/mods/tlib-neoforge-1.5.0-1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/tlib-neoforge-1.5.0-1.21.1.jar",
       "sha256": "e8362f364c262ce1405c568c968fc3a0a69042d5223deecfbbb0595a0514f035",
       "size": 228515
     },
     {
       "path": "mods/towntalk-1.2.0.jar",
-      "url": "https://githubusercontent.com/client/mods/towntalk-1.2.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/towntalk-1.2.0.jar",
       "sha256": "98139f54cc0f6f4be6d7fa8927cd170df8b14545ae04643436dbd48517589eb4",
       "size": 52301863
     },
     {
       "path": "mods/twilightforest-1.21.1-4.8.3345-universal.jar",
-      "url": "https://githubusercontent.com/client/mods/twilightforest-1.21.1-4.8.3345-universal.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/twilightforest-1.21.1-4.8.3345-universal.jar",
       "sha256": "493da16d10210f9f53a3c33b3d8fcb4ae9b14016ee420d753c894562bd9aba35",
       "size": 27154121
     },
     {
       "path": "mods/veil-neoforge-1.21.1-4.5.2.jar",
-      "url": "https://githubusercontent.com/client/mods/veil-neoforge-1.21.1-4.5.2.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/veil-neoforge-1.21.1-4.5.2.jar",
       "sha256": "e372d963f6b9162b68a5e4caeabde7e7ffbdf9ddaf03ebdf7ec47997e9718d66",
       "size": 3402614
     },
     {
       "path": "mods/voxy-0.2.15-beta+1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/voxy-0.2.15-beta%2B1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/voxy-0.2.15-beta%2B1.21.1-neoforge.jar",
       "sha256": "d1fd56f744e02fdf63e3c55eb16661aa3503058f8b85f04ee0a23b50e76adc85",
       "size": 89371185
     },
     {
       "path": "mods/weatherglass-0.6.2-1.21.1-neoforge.jar",
-      "url": "https://githubusercontent.com/client/mods/weatherglass-0.6.2-1.21.1-neoforge.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/weatherglass-0.6.2-1.21.1-neoforge.jar",
       "sha256": "8f6e2d94f55faf7ae29483454a1743ad977a71c46834626a89498d0c71f4d5e8",
       "size": 616874
     },
     {
       "path": "mods/yeetusexperimentus-neoforge-87.0.0.jar",
-      "url": "https://githubusercontent.com/client/mods/yeetusexperimentus-neoforge-87.0.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/mods/yeetusexperimentus-neoforge-87.0.0.jar",
       "sha256": "9117db8b5905abf18f64fdf8f8d8ca5a91c23abd0a7fa2c9986c21aa17d74e75",
       "size": 570057
     },
     {
       "path": "resourcepacks/3D Tankards.zip",
-      "url": "https://githubusercontent.com/client/resourcepacks/3D%20Tankards.zip",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/resourcepacks/3D%20Tankards.zip",
       "sha256": "6a1101646e5be19bc501d35e7d51a778cfb67ef89d9f9b6e3c74e91b2cfdb02d",
       "size": 53911
     },
     {
       "path": "resourcepacks/Lets Do 3D Drinks.zip",
-      "url": "https://githubusercontent.com/client/resourcepacks/Lets%20Do%203D%20Drinks.zip",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/resourcepacks/Lets%20Do%203D%20Drinks.zip",
       "sha256": "b5982b324b5c610e524e3874347cd57e0e00e14a2b59d7fc248890468125652c",
       "size": 90168
     },
     {
       "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
-      "url": "https://githubusercontent.com/client/shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/shaderpacks/ComplementaryReimagined_r5.10.1.zip",
       "sha256": "f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928",
       "size": 567666
     },
     {
       "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt",
-      "url": "https://githubusercontent.com/client/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt",
       "sha256": "57a161ea35394db6ef1c8cbad8c78534e20be518a6dcad7addd51c4aa931372a",
       "size": 47
     },
     {
       "path": "shaderpacks/complementary-reimagined.pw.toml",
-      "url": "https://githubusercontent.com/client/shaderpacks/complementary-reimagined.pw.toml",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md/client/shaderpacks/complementary-reimagined.pw.toml",
       "sha256": "be230122b463a78cf47b29b2641f365f2939b427938073e1109090b3efa24c4d",
       "size": 1746
     }
