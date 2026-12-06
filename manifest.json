@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-06T13:45:46.850Z",
+  "generatedAt": "2026-12-06T18:58:37.583Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -196,14 +196,14 @@
       "size": 550771
     },
     {
-      "path": "mods/Refurbished_Furniture_On_Create-Aeronautics's_fixes-NeoForge1.21.1-1.1.0.jar.disabled",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/Refurbished_Furniture_On_Create-Aeronautics%27s_fixes-NeoForge1.21.1-1.1.0.jar.disabled",
+      "path": "mods/Refurbished_Furniture_On_Create-Aeronautics's_fixes-NeoForge1.21.1-1.1.0.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/Refurbished_Furniture_On_Create-Aeronautics%27s_fixes-NeoForge1.21.1-1.1.0.jar",
       "sha256": "cdda1dcdc37b8228352a392d8de210a10f1a7fe5ceb44bf573ad812ec11926f7",
       "size": 18910
     },
     {
-      "path": "mods/Ribbits-1.21.1-NeoForge-4.1.6.jar.disabled",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/Ribbits-1.21.1-NeoForge-4.1.6.jar.disabled",
+      "path": "mods/Ribbits-1.21.1-NeoForge-4.1.6.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/Ribbits-1.21.1-NeoForge-4.1.6.jar",
       "sha256": "794223f5a91b8b80a962754b5180ec3e2472db6941e9b6c1cdd49324df628389",
       "size": 2215572
     },
