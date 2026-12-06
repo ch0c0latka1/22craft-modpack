@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-06T12:30:23.084Z",
+  "generatedAt": "2026-12-06T13:45:46.850Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -212,12 +212,6 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
       "sha256": "edb34c388fe17ea88d0a7fd11174bbf8ae8f28a4c8ce886f1bf9a5cf0ebc36b8",
       "size": 120364
-    },
-    {
-      "path": "mods/Terralith_1.21.1_v2.6.2_Neoforge.jar",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/Terralith_1.21.1_v2.6.2_Neoforge.jar",
-      "sha256": "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546",
-      "size": 2814865
     },
     {
       "path": "mods/ThirstWasReclaimed-1.21.1-3.0.7.jar",
@@ -992,12 +986,6 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt",
       "sha256": "57a161ea35394db6ef1c8cbad8c78534e20be518a6dcad7addd51c4aa931372a",
       "size": 47
-    },
-    {
-      "path": "shaderpacks/complementary-reimagined.pw.toml",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/shaderpacks/complementary-reimagined.pw.toml",
-      "sha256": "49aabede9c476c781dfee9f109f654388779e34b1bf32ab898bb1cc919520993",
-      "size": 1746
     }
   ]
 }
