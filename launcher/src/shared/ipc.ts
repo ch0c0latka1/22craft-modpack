@@ -1,6 +1,7 @@
 import type {
   AccountsState,
   AuthLoginResult,
+  ClientModsState,
   ElyByLoginRequest,
   GameLaunchResult,
   GameStateEvent,
@@ -14,7 +15,9 @@ import type {
   ModpackSyncRequest,
   ModpackSyncResult,
   ProgressEvent,
-  SystemInfo
+  SystemInfo,
+  ToggleClientModsRequest,
+  ToggleClientModsResult
 } from './types';
 
 export const IPC_CHANNELS = {
@@ -40,6 +43,8 @@ export const IPC_CHANNELS = {
   MODPACK_GET_STATE: 'launcher:modpack:get-state',
   MODPACK_SYNC: 'launcher:modpack:sync',
   MODPACK_VERIFY_ALL: 'launcher:modpack:verify-all',
+  MODS_GET_CLIENT_STATE: 'launcher:mods:get-client-state',
+  MODS_TOGGLE_CLIENT: 'launcher:mods:toggle-client',
   GAME_LAUNCH: 'launcher:game:launch',
   GAME_KILL: 'launcher:game:kill',
   GAME_GET_STATE: 'launcher:game:get-state',
@@ -91,6 +96,10 @@ export interface LauncherApi {
     getState: () => Promise<ModpackStateSummary>;
     sync: (req?: ModpackSyncRequest) => Promise<ModpackSyncResult>;
     verifyAll: () => Promise<ModpackSyncResult>;
+  };
+  mods: {
+    getClientState: () => Promise<ClientModsState>;
+    toggleClient: (req: ToggleClientModsRequest) => Promise<ToggleClientModsResult>;
   };
   game: {
     launch: () => Promise<GameLaunchResult>;

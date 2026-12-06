@@ -1,6 +1,11 @@
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
+  DISABLED_MOD_SUFFIX,
+  matchClientModByFileName,
+  stripDisabledModSuffix
+} from '@shared/client-mods';
+import {
   APP_USER_AGENT,
   CLEANUP_DIRECTORIES,
   DEFAULT_CHANGELOG_URL,
@@ -309,45 +314,135 @@ async function cleanupExtraMods(gameDir: string, extraModRelPaths: string[]): Pr
   return removed;
 }
 
+interface ModsDirectorySnapshot {
+  activeClientModFiles: Map<string, string[]>;
+  disabledClientModFiles: Map<string, string[]>;
+}
+
+interface OutdatedFileTask {
+  entry: ModpackFileEntry;
+  destination: string;
+  obsoleteDisabledPaths: string[];
+}
+
+async function scanModsDirectorySnapshot(gameDir: string): Promise<ModsDirectorySnapshot> {
+  const activeClientModFiles = new Map<string, string[]>();
+  const disabledClientModFiles = new Map<string, string[]>();
+  const modsDir = path.join(gameDir, 'mods');
+
+  if (!(await fileExists(modsDir))) {
+    return { activeClientModFiles, disabledClientModFiles };
+  }
+
+  try {
+    const entries = await readdir(modsDir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const matched = matchClientModByFileName(entry.name);
+      if (!matched) continue;
+
+      const { isDisabled } = stripDisabledModSuffix(entry.name);
+      const targetMap = isDisabled ? disabledClientModFiles : activeClientModFiles;
+      const list = targetMap.get(matched.id) ?? [];
+      list.push(entry.name);
+      targetMap.set(matched.id, list);
+    }
+  } catch (error) {
+    logLauncher(
+      `Не удалось прочитать папку mods/ при проверке отключённых модов: ${describeErrorCause(error)}`,
+      'warn'
+    );
+  }
+
+  return { activeClientModFiles, disabledClientModFiles };
+}
+
+async function matchesFileSizeAndHash(
+  filePath: string,
+  expectedSize: number,
+  expectedSha256: string
+): Promise<boolean> {
+  try {
+    const fileStat = await stat(filePath);
+    if (!fileStat.isFile() || fileStat.size !== expectedSize) {
+      return false;
+    }
+    const digest = await computeFileSha256(filePath);
+    return digest.toLowerCase() === expectedSha256.toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+async function matchesFileSize(filePath: string, expectedSize: number): Promise<boolean> {
+  try {
+    const fileStat = await stat(filePath);
+    return fileStat.isFile() && fileStat.size === expectedSize;
+  } catch {
+    return false;
+  }
+}
+
 async function findOutdatedOrMissingFiles(
   gameDir: string,
   manifest: ModpackManifest,
   onProgress?: (checkedCount: number, totalCount: number) => void
 ): Promise<{
-  missingOrChanged: Array<{ entry: ModpackFileEntry; destination: string }>;
+  missingOrChanged: OutdatedFileTask[];
   verifiedCount: number;
 }> {
   const total = manifest.files.length;
   let checked = 0;
-  const results: Array<{ entry: ModpackFileEntry; destination: string } | null> = new Array(
-    total
-  ).fill(null);
+  const results: Array<OutdatedFileTask | null> = new Array(total).fill(null);
+  const modsSnapshot = await scanModsDirectorySnapshot(gameDir);
 
   await runWithConcurrency(manifest.files, HASH_CONCURRENCY, async (entry, index) => {
     const destination = resolveSafeManagedPath(gameDir, entry.path);
-    let isValid = false;
+    const isModJar = isTopLevelModJarPath(entry.path);
+    const disabledDestination = `${destination}${DISABLED_MOD_SUFFIX}`;
 
-    try {
-      const fileStat = await stat(destination);
-      if (fileStat.isFile() && fileStat.size === entry.size) {
-        const digest = await computeFileSha256(destination);
-        isValid = digest.toLowerCase() === entry.sha256.toLowerCase();
+    let isValid = await matchesFileSizeAndHash(destination, entry.size, entry.sha256);
+    let downloadDestination = destination;
+    let obsoleteDisabledPaths: string[] = [];
+
+    if (!isValid && isModJar && !(await fileExists(destination))) {
+      const hasExactDisabled = await fileExists(disabledDestination);
+      if (hasExactDisabled) {
+        if (await matchesFileSizeAndHash(disabledDestination, entry.size, entry.sha256)) {
+          isValid = true;
+        } else {
+          // Existing disabled mod with same filename was updated in manifest — overwrite as .jar.disabled
+          downloadDestination = disabledDestination;
+        }
+      } else {
+        const matchedClientMod = matchClientModByFileName(path.basename(destination));
+        if (matchedClientMod) {
+          const activeFiles = modsSnapshot.activeClientModFiles.get(matchedClientMod.id) ?? [];
+          const disabledFiles = modsSnapshot.disabledClientModFiles.get(matchedClientMod.id) ?? [];
+          if (activeFiles.length === 0 && disabledFiles.length > 0) {
+            // Disabled client mod updated to a new filename/version — download directly as .jar.disabled and delete old versions
+            downloadDestination = disabledDestination;
+            obsoleteDisabledPaths = disabledFiles
+              .map((name) => path.join(gameDir, 'mods', name))
+              .filter((fullPath) => fullPath !== disabledDestination);
+          }
+        }
       }
-    } catch {
-      isValid = false;
     }
 
     if (!isValid) {
-      results[index] = { entry, destination };
+      results[index] = {
+        entry,
+        destination: downloadDestination,
+        obsoleteDisabledPaths
+      };
     }
 
     checked += 1;
     onProgress?.(checked, total);
   });
 
-  const missingOrChanged = results.filter(
-    (item): item is { entry: ModpackFileEntry; destination: string } => item !== null
-  );
+  const missingOrChanged = results.filter((item): item is OutdatedFileTask => item !== null);
 
   return {
     missingOrChanged,
@@ -398,14 +493,18 @@ export async function getModpackStateSummary(params: {
   let missingOrOutdatedCount = 0;
   for (const entry of remoteManifest.files) {
     const dest = resolveSafeManagedPath(gameDir, entry.path);
-    try {
-      const fileStat = await stat(dest);
-      if (!fileStat.isFile() || fileStat.size !== entry.size) {
-        missingOrOutdatedCount += 1;
-      }
-    } catch {
-      missingOrOutdatedCount += 1;
+    if (await matchesFileSize(dest, entry.size)) {
+      continue;
     }
+
+    if (isTopLevelModJarPath(entry.path) && !(await fileExists(dest))) {
+      const disabledDest = `${dest}${DISABLED_MOD_SUFFIX}`;
+      if (await matchesFileSize(disabledDest, entry.size)) {
+        continue;
+      }
+    }
+
+    missingOrOutdatedCount += 1;
   }
 
   const extraMods = await findExtraMods(gameDir, remoteManifest);
@@ -526,7 +625,25 @@ export async function syncModpack(params: {
 
         downloadedPerItem[index] = item.entry.size;
         completedCount += 1;
-        logLauncher(`Загружен файл сборки (${completedCount}/${missingOrChanged.length}): ${item.entry.path}`);
+
+        for (const obsoletePath of item.obsoleteDisabledPaths) {
+          try {
+            await rm(obsoletePath, { force: true });
+            logLauncher(
+              `Удалена устаревшая отключённая версия мода: mods/${path.basename(obsoletePath)}`
+            );
+          } catch (error) {
+            logLauncher(
+              `Не удалось удалить старую отключённую версию ${path.basename(obsoletePath)}: ${describeErrorCause(error)}`,
+              'warn'
+            );
+          }
+        }
+
+        const savedAsDisabled = item.destination.endsWith(DISABLED_MOD_SUFFIX);
+        logLauncher(
+          `Загружен файл сборки (${completedCount}/${missingOrChanged.length}): ${item.entry.path}${savedAsDisabled ? DISABLED_MOD_SUFFIX : ''}`
+        );
       }
     );
   } else {

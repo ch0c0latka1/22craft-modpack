@@ -1,5 +1,5 @@
 export const APP_NAME = '22Craft Launcher';
-export const APP_USER_AGENT = '22Craft-Launcher/1.1.5';
+export const APP_USER_AGENT = '22Craft-Launcher/1.1.6';
 export const APP_DIR_NAME = '22craft-launcher';
 export const LEGACY_APP_DIR_NAME = 'mc-custom-launcher';
 export const MAX_MAIN_LOG_BUFFER = 500;

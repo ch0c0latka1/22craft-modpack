@@ -14,6 +14,7 @@ import {
 import type {
   AccountsState,
   AuthLoginResult,
+  ClientModsState,
   LauncherSettings,
   LauncherThemeId,
   LauncherUpdateState,
@@ -24,6 +25,7 @@ import type {
   SystemInfo
 } from '@shared/types';
 import { AuthModal } from './components/AuthModal';
+import { ClientModsModal } from './components/ClientModsModal';
 import { ConsoleView } from './components/ConsoleView';
 import { HomeView } from './components/HomeView';
 import { SettingsView } from './components/SettingsView';
@@ -61,7 +63,7 @@ const BROWSER_FALLBACK_SYSTEM_INFO: SystemInfo = {
   totalMemoryMb: 16384,
   recommendedMaxRamMb: 12288,
   defaultGameDir: '~/.config/22craft-launcher/instance',
-  appVersion: '1.1.5'
+  appVersion: '1.1.6'
 };
 
 function mergeLogsById(existing: LogEntry[], incoming: LogEntry[]): LogEntry[] {
@@ -113,6 +115,11 @@ export function App() {
   const [isRestartQueued, setIsRestartQueued] = useState(false);
   const [accountsState, setAccountsState] = useState<AccountsState>(EMPTY_ACCOUNTS_STATE);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [clientModsState, setClientModsState] = useState<ClientModsState | null>(null);
+  const [isClientModsModalOpen, setIsClientModsModalOpen] = useState(false);
+  const [isClientModsLoading, setIsClientModsLoading] = useState(false);
+  const [isClientModsToggling, setIsClientModsToggling] = useState(false);
+  const [clientModsError, setClientModsError] = useState<string | null>(null);
   const settingsSeqRef = useRef(0);
   const activeTabRef = useRef<NavTab>('home');
 
@@ -128,6 +135,20 @@ export function App() {
       localStorage.setItem(THEME_CACHE_KEY, settings.theme);
     }
   }, [settings?.theme]);
+
+  const refreshClientModsState = useCallback(async () => {
+    const bridge = getLauncherBridge();
+    if (!bridge) return;
+    setIsClientModsLoading(true);
+    try {
+      const nextState = await bridge.mods.getClientState();
+      setClientModsState(nextState);
+    } catch {
+      // Ignore transient client mods scan errors
+    } finally {
+      setIsClientModsLoading(false);
+    }
+  }, []);
 
   const refreshModpackState = useCallback(async () => {
     const bridge = getLauncherBridge();
@@ -146,7 +167,8 @@ export function App() {
     } finally {
       setIsCheckingState(false);
     }
-  }, []);
+    void refreshClientModsState();
+  }, [refreshClientModsState]);
 
   const syncLogHistory = useCallback(async () => {
     const bridge = getLauncherBridge();
@@ -221,6 +243,7 @@ export function App() {
     const unsubGameState = bridge.events.onGameState((state) => {
       setIsGameRunning(state.running);
       if (!state.running) {
+        setClientModsError((prev) => (prev === 'Сначала закройте игру' ? null : prev));
         void refreshModpackState();
       }
     });
@@ -294,6 +317,7 @@ export function App() {
       setErrorMessage(error instanceof Error ? error.message : String(error));
     } finally {
       setIsBusy(false);
+      void refreshClientModsState();
     }
   };
 
@@ -312,6 +336,7 @@ export function App() {
       return result;
     } finally {
       setIsBusy(false);
+      void refreshClientModsState();
     }
   };
 
@@ -373,6 +398,41 @@ export function App() {
       setAccountsState(result.state);
     }
     setErrorMessage(null);
+  };
+
+  const handleOpenClientModsModal = () => {
+    setClientModsError(null);
+    setIsClientModsModalOpen(true);
+    void refreshClientModsState();
+  };
+
+  const handleToggleClientMods = async (action: 'enable' | 'disable', modId?: string) => {
+    const bridge = getLauncherBridge();
+    if (!bridge) {
+      setClientModsError('Управление модами недоступно вне окна Electron (отсутствует window.launcher).');
+      return;
+    }
+
+    if (isGameRunning) {
+      setClientModsError('Сначала закройте игру');
+      return;
+    }
+
+    setClientModsError(null);
+    setIsClientModsToggling(true);
+    try {
+      const result = await bridge.mods.toggleClient({ action, modId });
+      setClientModsState(result.state);
+      if (!result.ok) {
+        setClientModsError(result.error ?? 'Не удалось переключить клиентские моды.');
+        return;
+      }
+      void refreshModpackState();
+    } catch (error) {
+      setClientModsError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setIsClientModsToggling(false);
+    }
   };
 
   const activeAccount =
@@ -466,8 +526,10 @@ export function App() {
               onSelectAccount={(accountId) => void handleSelectAccount(accountId)}
               onRemoveAccount={(accountId) => void handleRemoveAccount(accountId)}
               modpackState={modpackState}
+              clientModsState={clientModsState}
               isCheckingState={isCheckingState}
               onRefreshState={() => void refreshModpackState()}
+              onOpenClientModsModal={handleOpenClientModsModal}
               isBusy={isBusy}
               isGameRunning={isGameRunning}
               progress={progress}
@@ -505,6 +567,18 @@ export function App() {
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
         onSuccess={handleAuthSuccess}
+      />
+
+      <ClientModsModal
+        isOpen={isClientModsModalOpen}
+        onClose={() => setIsClientModsModalOpen(false)}
+        clientModsState={clientModsState}
+        isLoading={isClientModsLoading}
+        isToggling={isClientModsToggling}
+        isBusy={isBusy}
+        errorMessage={clientModsError}
+        onToggleAll={(action) => void handleToggleClientMods(action)}
+        onToggleSingle={(modId, action) => void handleToggleClientMods(action, modId)}
       />
     </div>
   );

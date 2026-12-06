@@ -12,6 +12,7 @@ import {
   Plus,
   RefreshCw,
   ShieldCheck,
+  SlidersHorizontal,
   Square,
   Trash2,
   User,
@@ -24,6 +25,7 @@ import {
 } from '@shared/constants';
 import type {
   AccountsState,
+  ClientModsState,
   ModpackStateSummary,
   ProgressEvent,
   PublicAccountProfile
@@ -35,8 +37,10 @@ interface HomeViewProps {
   onSelectAccount: (accountId: string) => void;
   onRemoveAccount: (accountId: string) => void;
   modpackState: ModpackStateSummary | null;
+  clientModsState: ClientModsState | null;
   isCheckingState: boolean;
   onRefreshState: () => void;
+  onOpenClientModsModal: () => void;
   isBusy: boolean;
   isGameRunning: boolean;
   progress: ProgressEvent | null;
@@ -102,8 +106,10 @@ export function HomeView({
   onSelectAccount,
   onRemoveAccount,
   modpackState,
+  clientModsState,
   isCheckingState,
   onRefreshState,
+  onOpenClientModsModal,
   isBusy,
   isGameRunning,
   progress,
@@ -485,36 +491,59 @@ export function HomeView({
             )}
           </div>
 
-          <div className="sm:pt-[22px] flex items-center gap-2 shrink-0">
+          <div className="flex flex-col items-stretch sm:items-end gap-1.5 shrink-0">
             <button
               type="button"
-              disabled={buttonConfig.disabled}
-              onClick={status === 'offline' ? onRefreshState : onPrimaryAction}
-              className={`h-11 px-6 rounded-xl flex items-center justify-center gap-2 text-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed min-w-[168px] ${buttonConfig.className}`}
+              onClick={onOpenClientModsModal}
+              disabled={isBusy}
+              title={
+                clientModsState && clientModsState.disabledCount > 0
+                  ? `Клиентские моды (отключено: ${clientModsState.disabledCount})`
+                  : 'Управление клиентскими модами'
+              }
+              className="h-8 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-zinc-200 text-xs font-medium border border-white/[0.06] transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed self-end"
             >
-              <ButtonIcon className={`w-4 h-4 ${buttonConfig.spin ? 'animate-spin' : ''}`} />
-              <span>{buttonConfig.text}</span>
+              <SlidersHorizontal className="w-3.5 h-3.5 text-accent-text shrink-0" />
+              <span>Клиентские моды</span>
+              {clientModsState && clientModsState.disabledCount > 0 && (
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"
+                  aria-hidden="true"
+                />
+              )}
             </button>
 
-            {isGameRunning && (
-              <>
-                <button
-                  type="button"
-                  onClick={onOpenConsole}
-                  className="h-11 px-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium border border-white/[0.08] transition-colors cursor-pointer"
-                >
-                  Логи
-                </button>
-                <button
-                  type="button"
-                  onClick={onKillGame}
-                  title="Принудительно завершить процесс игры"
-                  className="h-11 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer flex items-center justify-center"
-                >
-                  <Square className="w-4 h-4 fill-current" />
-                </button>
-              </>
-            )}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={buttonConfig.disabled}
+                onClick={status === 'offline' ? onRefreshState : onPrimaryAction}
+                className={`h-11 px-6 rounded-xl flex items-center justify-center gap-2 text-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed min-w-[168px] ${buttonConfig.className}`}
+              >
+                <ButtonIcon className={`w-4 h-4 ${buttonConfig.spin ? 'animate-spin' : ''}`} />
+                <span>{buttonConfig.text}</span>
+              </button>
+
+              {isGameRunning && (
+                <>
+                  <button
+                    type="button"
+                    onClick={onOpenConsole}
+                    className="h-11 px-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium border border-white/[0.08] transition-colors cursor-pointer"
+                  >
+                    Логи
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onKillGame}
+                    title="Принудительно завершить процесс игры"
+                    className="h-11 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer flex items-center justify-center"
+                  >
+                    <Square className="w-4 h-4 fill-current" />
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
 

@@ -10,7 +10,8 @@ import type {
   InstallClientRequest,
   LauncherSettings,
   ModpackSyncRequest,
-  ProgressEvent
+  ProgressEvent,
+  ToggleClientModsRequest
 } from '@shared/types';
 import {
   getAccountsState,
@@ -28,6 +29,10 @@ import {
   getUpdaterState,
   quitAndInstallLauncherUpdate
 } from './services/auto-updater';
+import {
+  getClientModsState,
+  toggleClientMods
+} from './services/client-mods-manager';
 import {
   getRunningGameState,
   killRunningGame,
@@ -332,6 +337,42 @@ export function registerIpcHandlers(controls: WindowControls): void {
       return handleOperationError('Ошибка проверки целостности', error);
     }
   });
+
+  ipcMain.handle(IPC_CHANNELS.MODS_GET_CLIENT_STATE, () => {
+    const settings = getSettings();
+    return getClientModsState(settings.gameDir);
+  });
+
+  ipcMain.handle(
+    IPC_CHANNELS.MODS_TOGGLE_CLIENT,
+    async (_event, req: ToggleClientModsRequest) => {
+      const settings = getSettings();
+      if (!req || (req.action !== 'enable' && req.action !== 'disable')) {
+        return {
+          ok: false,
+          error: 'Некорректное действие для клиентских модов.',
+          changedFiles: 0,
+          state: await getClientModsState(settings.gameDir)
+        };
+      }
+
+      if (activeBusyPromise) {
+        return {
+          ok: false,
+          error: getRunningGameState().running
+            ? 'Сначала закройте игру'
+            : 'Дождитесь завершения проверки или установки сборки.',
+          changedFiles: 0,
+          state: await getClientModsState(settings.gameDir)
+        };
+      }
+
+      return toggleClientMods({
+        gameDir: settings.gameDir,
+        request: req
+      });
+    }
+  );
 
   ipcMain.handle(IPC_CHANNELS.GAME_LAUNCH, async () => {
     const settings = getSettings();

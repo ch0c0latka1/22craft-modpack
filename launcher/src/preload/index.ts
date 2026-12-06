@@ -9,7 +9,8 @@ import type {
   LauncherUpdateState,
   LogEntry,
   ModpackSyncRequest,
-  ProgressEvent
+  ProgressEvent,
+  ToggleClientModsRequest
 } from '@shared/types';
 
 function subscribeEvent<T>(channel: string, listener: (payload: T) => void): () => void {
@@ -63,6 +64,11 @@ const launcherApi: LauncherApi = {
     getState: () => ipcRenderer.invoke(IPC_CHANNELS.MODPACK_GET_STATE),
     sync: (req?: ModpackSyncRequest) => ipcRenderer.invoke(IPC_CHANNELS.MODPACK_SYNC, req),
     verifyAll: () => ipcRenderer.invoke(IPC_CHANNELS.MODPACK_VERIFY_ALL)
+  },
+  mods: {
+    getClientState: () => ipcRenderer.invoke(IPC_CHANNELS.MODS_GET_CLIENT_STATE),
+    toggleClient: (req: ToggleClientModsRequest) =>
+      ipcRenderer.invoke(IPC_CHANNELS.MODS_TOGGLE_CLIENT, req)
   },
   game: {
     launch: () => ipcRenderer.invoke(IPC_CHANNELS.GAME_LAUNCH),

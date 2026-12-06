@@ -199,5 +199,38 @@ export interface LauncherUpdateState {
   error?: string;
 }
 
+export type ClientModStatus = 'enabled' | 'disabled' | 'missing';
+
+export interface ClientModItemState {
+  id: string;
+  name: string;
+  description: string;
+  status: ClientModStatus;
+  activeFiles: string[];
+  disabledFiles: string[];
+}
+
+export interface ClientModsState {
+  modsDirExists: boolean;
+  items: ClientModItemState[];
+  enabledCount: number;
+  disabledCount: number;
+  missingCount: number;
+  hasAnyEnabled: boolean;
+  hasAnyDisabled: boolean;
+}
+
+export interface ToggleClientModsRequest {
+  action: 'enable' | 'disable';
+  modId?: string;
+}
+
+export interface ToggleClientModsResult {
+  ok: boolean;
+  error?: string;
+  changedFiles: number;
+  state: ClientModsState;
+}
+
 
 
