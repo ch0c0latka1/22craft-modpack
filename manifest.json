@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-06T11:55:56.566Z",
+  "generatedAt": "2026-12-06T12:22:15.024Z",
   "changelogUrl": "https://githubusercontent.com/changelog.md",
   "managedDirectories": [
     "mods",
@@ -996,8 +996,8 @@
     {
       "path": "shaderpacks/complementary-reimagined.pw.toml",
       "url": "https://githubusercontent.com/client/shaderpacks/complementary-reimagined.pw.toml",
-      "sha256": "49aabede9c476c781dfee9f109f654388779e34b1bf32ab898bb1cc919520993",
-      "size": 1652
+      "sha256": "be230122b463a78cf47b29b2641f365f2939b427938073e1109090b3efa24c4d",
+      "size": 1746
     }
   ]
 }
