@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-06T18:58:37.583Z",
+  "generatedAt": "2026-12-07T16:08:09.433Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -236,6 +236,12 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/Voxy%20World%20Gen%20V2-neoforge-1.21.1-2.4.2.jar",
       "sha256": "a2c3851d1fcbdd2e116d15c79d916b508b8ae0f117bda05a5de90446f1b63265",
       "size": 247336
+    },
+    {
+      "path": "mods/YungsApi-1.21.1-NeoForge-5.1.9.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/YungsApi-1.21.1-NeoForge-5.1.9.jar",
+      "sha256": "375e0b2f988ab4f5bde182166c0f0b102377adc8f823660c24ade08b0b3cde56",
+      "size": 413763
     },
     {
       "path": "mods/addonslib-neoforge-1.21.1-1.14.jar",
