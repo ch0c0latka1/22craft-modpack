@@ -388,12 +388,6 @@
       "size": 16589
     },
     {
-      "path": "mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
-      "sha256": "41674df89ec29fed6ec5518a8a9029c88a2ecd6cfbd82193772146dd7cd6259a",
-      "size": 514652
-    },
-    {
       "path": "mods/connectivity-1.21.1-7.7.jar",
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/connectivity-1.21.1-7.7.jar",
       "sha256": "d2f7cecb93199139c4ff783161c4b9ec106589f72bb3febe85349178e7547cf3",
