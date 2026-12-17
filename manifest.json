@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-07T16:12:51.526Z",
+  "generatedAt": "2026-12-17T14:58:06.118Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -386,6 +386,12 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/coldsweat_aeronautics_compat-0.1.0.jar",
       "sha256": "6f9bedc3836ad2d3276aff0d06776452863da794eb4389b2ca9c5026df0d2703",
       "size": 16589
+    },
+    {
+      "path": "mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
+      "sha256": "41674df89ec29fed6ec5518a8a9029c88a2ecd6cfbd82193772146dd7cd6259a",
+      "size": 514652
     },
     {
       "path": "mods/connectivity-1.21.1-7.7.jar",
@@ -944,6 +950,12 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/veil-neoforge-1.21.1-4.5.2.jar",
       "sha256": "e372d963f6b9162b68a5e4caeabde7e7ffbdf9ddaf03ebdf7ec47997e9718d66",
       "size": 3402614
+    },
+    {
+      "path": "mods/voicechat-neoforge-1.21.1-2.6.22.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/voicechat-neoforge-1.21.1-2.6.22.jar",
+      "sha256": "63116a4d21bd57221482d971dd85822f7c723c210b60411670cdb0aa26873cac",
+      "size": 4918442
     },
     {
       "path": "mods/voxy-0.2.15-beta+1.21.1-neoforge.jar",
