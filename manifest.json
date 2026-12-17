@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-17T14:58:06.118Z",
+  "generatedAt": "2026-12-17T14:59:50.684Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -386,12 +386,6 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/coldsweat_aeronautics_compat-0.1.0.jar",
       "sha256": "6f9bedc3836ad2d3276aff0d06776452863da794eb4389b2ca9c5026df0d2703",
       "size": 16589
-    },
-    {
-      "path": "mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
-      "sha256": "41674df89ec29fed6ec5518a8a9029c88a2ecd6cfbd82193772146dd7cd6259a",
-      "size": 514652
     },
     {
       "path": "mods/connectivity-1.21.1-7.7.jar",
