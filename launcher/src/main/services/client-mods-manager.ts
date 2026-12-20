@@ -3,8 +3,11 @@ import path from 'node:path';
 import {
   CLIENT_MODS,
   DISABLED_MOD_SUFFIX,
+  getClientModById,
+  getDependentClientModIds,
   matchClientModByFileName,
-  stripDisabledModSuffix
+  stripDisabledModSuffix,
+  type ClientModDefinition
 } from '@shared/client-mods';
 import type {
   ClientModItemState,
@@ -83,6 +86,71 @@ async function detectLockedModFiles(
   return false;
 }
 
+function buildModStatusMap(
+  activeMap: Map<string, string[]>,
+  disabledMap: Map<string, string[]>
+): Map<string, ClientModItemState['status']> {
+  const statusMap = new Map<string, ClientModItemState['status']>();
+  for (const mod of CLIENT_MODS) {
+    const activeFiles = activeMap.get(mod.id) ?? [];
+    const disabledFiles = disabledMap.get(mod.id) ?? [];
+    if (activeFiles.length > 0) {
+      statusMap.set(mod.id, 'enabled');
+    } else if (disabledFiles.length > 0) {
+      statusMap.set(mod.id, 'disabled');
+    } else {
+      statusMap.set(mod.id, 'missing');
+    }
+  }
+  return statusMap;
+}
+
+function findBlockingParentMod(
+  mod: ClientModDefinition,
+  statusMap: Map<string, ClientModItemState['status']>
+): { mod: ClientModDefinition; status: ClientModItemState['status'] } | null {
+  const visited = new Set<string>([mod.id]);
+  let currentReqId = mod.requires;
+
+  while (currentReqId && !visited.has(currentReqId)) {
+    visited.add(currentReqId);
+    const parentMod = getClientModById(currentReqId);
+    if (!parentMod) {
+      return null;
+    }
+    const parentStatus = statusMap.get(parentMod.id) ?? 'missing';
+    if (parentStatus !== 'enabled') {
+      return { mod: parentMod, status: parentStatus };
+    }
+    currentReqId = parentMod.requires;
+  }
+
+  return null;
+}
+
+function hasMissingAncestorMod(
+  mod: ClientModDefinition,
+  statusMap: Map<string, ClientModItemState['status']>
+): boolean {
+  const visited = new Set<string>([mod.id]);
+  let currentReqId = mod.requires;
+
+  while (currentReqId && !visited.has(currentReqId)) {
+    visited.add(currentReqId);
+    const parentMod = getClientModById(currentReqId);
+    if (!parentMod) {
+      return true;
+    }
+    const parentStatus = statusMap.get(parentMod.id) ?? 'missing';
+    if (parentStatus === 'missing') {
+      return true;
+    }
+    currentReqId = parentMod.requires;
+  }
+
+  return false;
+}
+
 export async function getClientModsState(gameDir: string): Promise<ClientModsState> {
   const modsDir = path.join(gameDir, 'mods');
   const activeMap = new Map<string, string[]>();
@@ -124,6 +192,8 @@ export async function getClientModsState(gameDir: string): Promise<ClientModsSta
     }
   }
 
+  const statusMap = buildModStatusMap(activeMap, disabledMap);
+
   let enabledCount = 0;
   let disabledCount = 0;
   let missingCount = 0;
@@ -132,17 +202,17 @@ export async function getClientModsState(gameDir: string): Promise<ClientModsSta
     const activeFiles = [...(activeMap.get(mod.id) ?? [])].sort((a, b) => a.localeCompare(b));
     const disabledFiles = [...(disabledMap.get(mod.id) ?? [])].sort((a, b) => a.localeCompare(b));
 
-    let status: ClientModItemState['status'];
-    if (activeFiles.length > 0) {
-      status = 'enabled';
+    const status = statusMap.get(mod.id) ?? 'missing';
+    if (status === 'enabled') {
       enabledCount += 1;
-    } else if (disabledFiles.length > 0) {
-      status = 'disabled';
+    } else if (status === 'disabled') {
       disabledCount += 1;
     } else {
-      status = 'missing';
       missingCount += 1;
     }
+
+    const parentMod = mod.requires ? getClientModById(mod.requires) : undefined;
+    const blockingParent = findBlockingParentMod(mod, statusMap);
 
     return {
       id: mod.id,
@@ -150,7 +220,14 @@ export async function getClientModsState(gameDir: string): Promise<ClientModsSta
       description: mod.description,
       status,
       activeFiles,
-      disabledFiles
+      disabledFiles,
+      ...(parentMod
+        ? {
+            requiresModId: parentMod.id,
+            requiresModName: parentMod.name,
+            blockedByParent: blockingParent !== null
+          }
+        : {})
     };
   });
 
@@ -207,28 +284,87 @@ export async function toggleClientMods(params: {
     };
   }
 
-  const operations: RenameOperation[] = [];
+  const activeMap = new Map<string, string[]>();
+  const disabledMap = new Map<string, string[]>();
+  for (const mod of CLIENT_MODS) {
+    activeMap.set(mod.id, []);
+    disabledMap.set(mod.id, []);
+  }
+
+  const matchedEntries: Array<{ fileName: string; mod: ClientModDefinition; baseName: string; isDisabled: boolean }> = [];
   for (const entry of entries) {
     if (!entry.isFile()) continue;
     const matched = matchClientModByFileName(entry.name);
     if (!matched) continue;
-    if (modId && matched.id !== modId) continue;
 
     const { baseName, isDisabled } = stripDisabledModSuffix(entry.name);
-    if (action === 'disable' && !isDisabled) {
-      const targetName = `${entry.name}${DISABLED_MOD_SUFFIX}`;
+    if (isDisabled) {
+      disabledMap.get(matched.id)?.push(entry.name);
+    } else {
+      activeMap.get(matched.id)?.push(entry.name);
+    }
+    matchedEntries.push({ fileName: entry.name, mod: matched, baseName, isDisabled });
+  }
+
+  const statusMap = buildModStatusMap(activeMap, disabledMap);
+
+  if (modId && action === 'enable') {
+    const targetMod = getClientModById(modId);
+    if (targetMod) {
+      const blockingParent = findBlockingParentMod(targetMod, statusMap);
+      if (blockingParent) {
+        const error =
+          blockingParent.status === 'disabled'
+            ? `Сначала включите ${blockingParent.mod.name}`
+            : `Требуется установленный и включённый мод ${blockingParent.mod.name}`;
+        return {
+          ok: false,
+          error,
+          changedFiles: 0,
+          state: await getClientModsState(gameDir)
+        };
+      }
+    }
+  }
+
+  const targetModIds =
+    modId && action === 'disable'
+      ? new Set<string>([modId, ...getDependentClientModIds(modId)])
+      : modId
+        ? new Set<string>([modId])
+        : null;
+
+  const operations: RenameOperation[] = [];
+  const cascadeDisabledModNames = new Set<string>();
+  let primaryDisabledFileName: string | undefined;
+
+  for (const item of matchedEntries) {
+    if (targetModIds && !targetModIds.has(item.mod.id)) continue;
+
+    if (action === 'disable' && !item.isDisabled) {
+      const targetName = `${item.fileName}${DISABLED_MOD_SUFFIX}`;
       operations.push({
-        from: path.join(modsDir, entry.name),
+        from: path.join(modsDir, item.fileName),
         to: path.join(modsDir, targetName),
-        fileName: entry.name,
+        fileName: item.fileName,
         targetName
       });
-    } else if (action === 'enable' && isDisabled) {
+      if (modId) {
+        if (item.mod.id === modId) {
+          primaryDisabledFileName ??= item.fileName;
+        } else {
+          cascadeDisabledModNames.add(item.mod.name);
+        }
+      }
+    } else if (action === 'enable' && item.isDisabled) {
+      if (!modId && hasMissingAncestorMod(item.mod, statusMap)) {
+        continue;
+      }
       operations.push({
-        from: path.join(modsDir, entry.name),
-        to: path.join(modsDir, baseName),
-        fileName: entry.name,
-        targetName: baseName
+        from: path.join(modsDir, item.fileName),
+        to: path.join(modsDir, item.baseName),
+        fileName: item.fileName,
+        targetName: item.baseName
       });
     }
   }
@@ -284,9 +420,17 @@ export async function toggleClientMods(params: {
     };
   }
 
-  const scopeLabel = modId
-    ? `${action === 'disable' ? 'Отключён' : 'Включён'} клиентский мод (${completed[0]?.fileName ?? modId})`
-    : `${action === 'disable' ? 'Отключены' : 'Включены'} клиентские моды (${completed.length} файл(ов))`;
+  let scopeLabel: string;
+  if (modId) {
+    if (action === 'disable' && cascadeDisabledModNames.size > 0) {
+      const mainLabel = primaryDisabledFileName ?? modId;
+      scopeLabel = `Отключён клиентский мод (${mainLabel}) и зависимые: ${[...cascadeDisabledModNames].join(', ')}`;
+    } else {
+      scopeLabel = `${action === 'disable' ? 'Отключён' : 'Включён'} клиентский мод (${completed[0]?.fileName ?? modId})`;
+    }
+  } else {
+    scopeLabel = `${action === 'disable' ? 'Отключены' : 'Включены'} клиентские моды (${completed.length} файл(ов))`;
+  }
   logLauncher(scopeLabel);
 
   return {

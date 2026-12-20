@@ -208,6 +208,9 @@ export interface ClientModItemState {
   status: ClientModStatus;
   activeFiles: string[];
   disabledFiles: string[];
+  requiresModId?: string;
+  requiresModName?: string;
+  blockedByParent?: boolean;
 }
 
 export interface ClientModsState {

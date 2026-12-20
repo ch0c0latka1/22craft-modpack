@@ -167,12 +167,20 @@ export function ClientModsModal({
                 const isEnabled = item.status === 'enabled';
                 const isDisabled = item.status === 'disabled';
                 const isMissing = item.status === 'missing';
-                const switchDisabled = isMissing || isToggling || isBusy;
+                const isBlockedByParent = Boolean(item.blockedByParent);
+                const switchDisabled =
+                  isMissing || isToggling || isBusy || (!isEnabled && isBlockedByParent);
+                const switchTitle =
+                  !isEnabled && isBlockedByParent && item.requiresModName
+                    ? `Сначала включите ${item.requiresModName}`
+                    : undefined;
 
                 return (
                   <div
                     key={item.id}
-                    className="rounded-xl bg-[#14161b] border border-white/[0.07] px-3.5 py-2.5 flex items-start justify-between gap-3"
+                    className={`rounded-xl bg-[#14161b] border border-white/[0.07] px-3.5 py-2.5 flex items-start justify-between gap-3 ${
+                      item.requiresModName ? 'ml-4' : ''
+                    }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -188,6 +196,19 @@ export function ClientModsModal({
                         >
                           {isEnabled ? 'Включён' : isDisabled ? 'Отключён' : 'Не установлен'}
                         </span>
+                        {item.requiresModName && (
+                          <span
+                            className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md border ${
+                              isBlockedByParent && !isMissing
+                                ? 'bg-amber-500/10 text-amber-300 border-amber-500/25'
+                                : 'bg-white/[0.04] text-zinc-400 border-white/[0.07]'
+                            }`}
+                          >
+                            {isBlockedByParent && !isMissing
+                              ? `Требуется ${item.requiresModName}`
+                              : `Зависит от ${item.requiresModName}`}
+                          </span>
+                        )}
                       </div>
                       <p className="text-[11px] text-zinc-400 leading-relaxed mt-1">
                         {item.description}
@@ -199,6 +220,7 @@ export function ClientModsModal({
                       role="switch"
                       aria-checked={isEnabled}
                       aria-label={`${isEnabled ? 'Отключить' : 'Включить'} ${item.name}`}
+                      title={switchTitle}
                       disabled={switchDisabled}
                       onClick={() => onToggleSingle(item.id, isEnabled ? 'disable' : 'enable')}
                       className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${

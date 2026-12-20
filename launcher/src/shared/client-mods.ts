@@ -3,6 +3,7 @@ export interface ClientModDefinition {
   name: string;
   description: string;
   prefixes: readonly string[];
+  requires?: string;
 }
 
 export const DISABLED_MOD_SUFFIX = '.disabled';
@@ -18,19 +19,28 @@ export const CLIENT_MODS: readonly ClientModDefinition[] = [
     id: 'voxy-world-gen-v2',
     name: 'Voxy World Gen V2',
     description: 'Генерация дальних чанков для Voxy.',
-    prefixes: ['voxy world gen v2-', 'voxy world gen v2_', 'voxyworldgen']
+    prefixes: ['voxy world gen v2-', 'voxy world gen v2_', 'voxyworldgen'],
+    requires: 'voxy'
   },
   {
     id: 'ecliptic-seasons-voxy-compat',
     name: 'Ecliptic Seasons : Voxy Compat',
     description: 'Патч совместимости сезонов с Voxy.',
-    prefixes: ['eclipticseasons-voxycompact-', 'eclipticseasons-voxycompact_']
+    prefixes: ['eclipticseasons-voxycompact-', 'eclipticseasons-voxycompact_'],
+    requires: 'voxy'
   },
   {
     id: 'iris',
     name: 'Iris',
     description: 'Поддержка шейдеров.',
     prefixes: ['iris-', 'iris_']
+  },
+  {
+    id: 'colorwheel',
+    name: 'Colorwheel',
+    description: 'Совместимость шейдеров Iris с Flywheel.',
+    prefixes: ['colorwheel-', 'colorwheel_'],
+    requires: 'iris'
   },
   {
     id: 'particlerain',
@@ -61,16 +71,6 @@ export const CLIENT_MODS: readonly ClientModDefinition[] = [
     name: 'Health Bars',
     description: 'Полоски здоровья над головами мобов.',
     prefixes: ['healthbars-', 'healthbars_']
-  },
-  {
-    id: 'kaleidoscope-immersive-eating',
-    name: 'Kaleidoscope: ImmersiveEating',
-    description: 'Сложная анимация поедания еды в руке.',
-    prefixes: [
-      'kaleidoscope_immersiveeating-',
-      'kaleidoscope_immersiveeating_',
-      'kaleidoscope-immersiveeating-'
-    ]
   },
   {
     id: 'weatherglass',
@@ -110,10 +110,37 @@ export const CLIENT_MODS: readonly ClientModDefinition[] = [
   }
 ];
 
+const CLIENT_MOD_BY_ID = new Map<string, ClientModDefinition>(
+  CLIENT_MODS.map((mod) => [mod.id, mod])
+);
+
 const CLIENT_MOD_MATCHERS: ReadonlyArray<{ mod: ClientModDefinition; prefix: string }> =
   CLIENT_MODS.flatMap((mod) =>
     mod.prefixes.map((prefix) => ({ mod, prefix: prefix.toLowerCase() }))
   ).sort((a, b) => b.prefix.length - a.prefix.length);
+
+export function getClientModById(id: string): ClientModDefinition | undefined {
+  return CLIENT_MOD_BY_ID.get(id);
+}
+
+export function getDependentClientModIds(parentModId: string): string[] {
+  const result: string[] = [];
+  const visited = new Set<string>([parentModId]);
+  const queue: string[] = [parentModId];
+
+  while (queue.length > 0) {
+    const currentId = queue.shift()!;
+    for (const mod of CLIENT_MODS) {
+      if (mod.requires === currentId && !visited.has(mod.id)) {
+        visited.add(mod.id);
+        result.push(mod.id);
+        queue.push(mod.id);
+      }
+    }
+  }
+
+  return result;
+}
 
 export function stripDisabledModSuffix(fileName: string): {
   baseName: string;

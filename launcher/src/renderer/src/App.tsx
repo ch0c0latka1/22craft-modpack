@@ -63,7 +63,7 @@ const BROWSER_FALLBACK_SYSTEM_INFO: SystemInfo = {
   totalMemoryMb: 16384,
   recommendedMaxRamMb: 12288,
   defaultGameDir: '~/.config/22craft-launcher/instance',
-  appVersion: '1.1.6'
+  appVersion: '1.1.7'
 };
 
 function mergeLogsById(existing: LogEntry[], incoming: LogEntry[]): LogEntry[] {
