@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-23T08:36:55.237Z",
+  "generatedAt": "2026-12-23T11:20:54.070Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -350,12 +350,6 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/better_modlist-21.1.5.jar",
       "sha256": "3fbb4149b2a819ee796d0fe3f7fc216bb98c3a85f928cc0d7f108ad3643e2594",
       "size": 823891
-    },
-    {
-      "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
-      "sha256": "0446e9faa98b764ba010ac31e337d14ac96bbb2fbfeff9b599e1efd510dfde5a",
-      "size": 1045389
     },
     {
       "path": "mods/block_factorys_bosses-2.1.2-neo-1.21.1.jar",
