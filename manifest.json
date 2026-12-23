@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-22T16:57:34.884Z",
+  "generatedAt": "2026-12-23T08:31:58.717Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -152,6 +152,12 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar",
       "sha256": "7d7b1d7b9f71d5303e42b2fa45f222a5ab06e0ef5982abb6da5dd9cc449b3702",
       "size": 368896
+    },
+    {
+      "path": "mods/InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar",
+      "sha256": "05f1b8660f74f543fba61d4ce7cf8632d4c69a95b7c15b1a6fd442be2e397ca6",
+      "size": 1295466
     },
     {
       "path": "mods/Ixeris-4.6.11-1.21.1-neoforge.jar",
@@ -554,6 +560,12 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/domum-ornamentum-1.0.237-snapshot-main.jar",
       "sha256": "1c420344edbf2c78837dfa3137a29bb65cffe24c01b5c57df9546c33ae24bb77",
       "size": 1151617
+    },
+    {
+      "path": "mods/dynamiclights-v1.9.3-mc1.17-26.2.9-mod.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/dynamiclights-v1.9.3-mc1.17-26.2.9-mod.jar",
+      "sha256": "055b07436bc0c4f175345657e09e5375a529520aa1f9d06af557b413d7815fc6",
+      "size": 426439
     },
     {
       "path": "mods/effectual-neoforge-1.4.2-1.21.1.jar",
