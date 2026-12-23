@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-23T08:31:58.717Z",
+  "generatedAt": "2026-12-23T08:36:55.237Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -788,6 +788,12 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/letsdo-hearth_and_timber-neoforge-1.0.5.jar",
       "sha256": "3ffd1889b3200c3fd58596e3a1efda12a434d5085041f762dd837f0c26f54545",
       "size": 2380063
+    },
+    {
+      "path": "mods/libIPN-neoforge-1.21.1-6.6.3.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/libIPN-neoforge-1.21.1-6.6.3.jar",
+      "sha256": "98f061ba69d31764fa10ab7810ca49062633e107a6b261ba3b66dc25ba5fef7b",
+      "size": 626146
     },
     {
       "path": "mods/lionfishapi-3.1.jar",
