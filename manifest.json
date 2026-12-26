@@ -4,7 +4,7 @@
   "modpackVersion": "0.1.1",
   "minecraftVersion": "1.21.1",
   "neoforgeVersion": "21.1.268",
-  "generatedAt": "2026-12-24T09:26:57.054Z",
+  "generatedAt": "2026-12-26T12:50:07.669Z",
   "changelogUrl": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/changelog.md",
   "managedDirectories": [
     "mods",
@@ -556,12 +556,6 @@
       "size": 1151617
     },
     {
-      "path": "mods/dynamiclights-v1.9.3-mc1.17-26.2.9-mod.jar",
-      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/dynamiclights-v1.9.3-mc1.17-26.2.9-mod.jar",
-      "sha256": "055b07436bc0c4f175345657e09e5375a529520aa1f9d06af557b413d7815fc6",
-      "size": 426439
-    },
-    {
       "path": "mods/effectual-neoforge-1.4.2-1.21.1.jar",
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/effectual-neoforge-1.4.2-1.21.1.jar",
       "sha256": "dd4cc184817c300fb514f64067be05ecd98f71e44314cea454d7dcd6d4398d8f",
@@ -752,6 +746,12 @@
       "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/kotlinforforge-5.13.0-all.jar",
       "sha256": "1aa52c3e992d8ee4d1b9e9bdb0c62bf7ad03845195136d63f312ade6f30809de",
       "size": 7364729
+    },
+    {
+      "path": "mods/lambdynamiclights-4.8.12+1.21.1.jar",
+      "url": "https://raw.githubusercontent.com/ch0c0latka1/22craft-modpack/main/client/mods/lambdynamiclights-4.8.12%2B1.21.1.jar",
+      "sha256": "2f772b6be0efbd7894fb5414a285261c7af301df6ea94596720053ef4722c7bf",
+      "size": 2023379
     },
     {
       "path": "mods/letsdo-candlelight-neoforge-2.1.16.jar",
